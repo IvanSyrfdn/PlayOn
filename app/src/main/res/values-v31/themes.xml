@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash screen Android 12+: tanda logo PlayOn di atas navy, sama dengan ikon launcher. -->
+    <style name="Theme.PlayOn" parent="Base.Theme.PlayOn">
+        <item name="android:windowSplashScreenBackground">@color/ink</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>

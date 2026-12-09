@@ -9,6 +9,7 @@ import com.example.playon.data.LocationRepository;
 import com.example.playon.data.RunRepository;
 import com.example.playon.db.RunEntity;
 import com.example.playon.domain.RecoveredRun;
+import com.example.playon.domain.RunLength;
 import com.example.playon.domain.RunFormat;
 import com.example.playon.service.RunSessionStore;
 import com.example.playon.service.RunTrackingService;
@@ -76,6 +77,11 @@ public final class RunRecovery {
                                RunEntity run, RecoveredRun rec) {
         if (rec.track.isEmpty()) {
             repo.deleteRun(run.id, v -> Toast.makeText(activity, R.string.recover_empty,
+                    Toast.LENGTH_LONG).show());
+            return;
+        }
+        if (!RunLength.canSave(rec.distanceM, rec.durationS)) {
+            repo.deleteRun(run.id, v -> Toast.makeText(activity, R.string.record_too_short_toast,
                     Toast.LENGTH_LONG).show());
             return;
         }

@@ -27,6 +27,11 @@
     <color name="success">#FF1F9D55</color>
     <color name="warning">#FFE86A17</color>
     <color name="error">#FFD92D20</color>
+    <!-- Jeda (pause): banner oranye, catatan krem -->
+    <color name="warning_text">#FFB2530F</color>
+    <color name="warning_soft">#FFFFF6EE</color>
+    <color name="warning_outline">#FFF6D2B4</color>
+    <color name="on_warning_secondary">#E6FFFFFF</color>
 
     <!-- Peta -->
     <color name="map_route">#FFEE005A</color>

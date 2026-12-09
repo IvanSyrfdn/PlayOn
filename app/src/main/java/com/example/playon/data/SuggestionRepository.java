@@ -42,6 +42,8 @@ public final class SuggestionRepository {
     static final double CACHE_RADIUS_M = 500;
     /** Setelah gagal membuat rute, jangan coba lagi sebelum jeda ini. */
     static final long RETRY_AFTER_MS = 5 * 60_000L;
+    /** "Naik level" yang tidak lebih panjang dari "Jaga streak" dibuat ulang sekali (seed lain). */
+    static final int LEVEL_UP_RETRIES = 1;
 
     private static volatile SuggestionRepository instance;
 
@@ -54,6 +56,7 @@ public final class SuggestionRepository {
     private long loadedUser = SessionStore.NO_USER;
     @Nullable private RouteRequest inFlight;
     private long lastFailureMs = -RETRY_AFTER_MS;
+    private int levelUpRetries;
     /** Pace rata-rata pengguna dari pemuatan terakhir, untuk estimasi waktu. */
     private volatile double pace = Double.NaN;
 
@@ -103,6 +106,11 @@ public final class SuggestionRepository {
             if (userId != session.getUserId()) {
                 return;
             }
+            levelUpRetries = 0;
+            RouteSuggestion level = tooShortLevelUp(list);
+            if (level != null) {
+                level.route = null;   // Cache lama: dibuat ulang.
+            }
             live.setValue(list);
             generateMissing(userId, list, position);
         });
@@ -141,8 +149,10 @@ public final class SuggestionRepository {
         }
         list.add(loop(userId, RouteSuggestion.Kind.KEEP_STREAK, RouteSuggester.keepStreakM(avg),
                 pace, position));
-        list.add(loop(userId, RouteSuggestion.Kind.LEVEL_UP, RouteSuggester.levelUpM(avg),
-                pace, position));
+        double levelM = RouteSuggester.levelUpM(avg);
+        if (!hiddenToday(userId, RouteSuggestion.Kind.LEVEL_UP, levelM, position)) {
+            list.add(loop(userId, RouteSuggestion.Kind.LEVEL_UP, levelM, pace, position));
+        }
         return list;
     }
 
@@ -189,10 +199,47 @@ public final class SuggestionRepository {
                     }
                     target.route = result.route;
                     target.estimatedTimeS = RouteSuggester.estimateTimeS(target.distanceM(), pace);
-                    store(userId, target.kind, target.targetDistM, position, result.route);
+                    RouteSuggestion level = tooShortLevelUp(list);
+                    if (level == target) {
+                        target.route = null;
+                        if (levelUpRetries < LEVEL_UP_RETRIES) {
+                            levelUpRetries++;
+                        } else {
+                            // Tetap tidak lebih panjang: sembunyikan "Naik level" hari ini.
+                            list.remove(target);
+                            hide(userId, target.kind, target.targetDistM, position);
+                        }
+                    } else {
+                        if (level != null) {
+                            level.route = null;   // "Jaga streak" baru: "Naik level" dibuat ulang.
+                        }
+                        store(userId, target.kind, target.targetDistM, position, result.route);
+                    }
                     live.setValue(list);
                     generateMissing(userId, list, position);
                 });
+    }
+
+    /**
+     * Saran "Naik level" kalau rutenya tidak lebih panjang dari rute "Jaga streak" (panjang rute
+     * ORS bisa meleset jauh dari target), atau null kalau pasangan saran wajar.
+     */
+    @Nullable
+    private static RouteSuggestion tooShortLevelUp(List<RouteSuggestion> list) {
+        RouteSuggestion streak = null;
+        RouteSuggestion level = null;
+        for (RouteSuggestion s : list) {
+            if (s.kind == RouteSuggestion.Kind.KEEP_STREAK) {
+                streak = s;
+            } else if (s.kind == RouteSuggestion.Kind.LEVEL_UP) {
+                level = s;
+            }
+        }
+        if (streak == null || level == null || streak.route == null || level.route == null) {
+            return null;
+        }
+        return RouteSuggester.levelUpIsLonger(streak.route.distanceM, level.route.distanceM)
+                ? null : level;
     }
 
     private void cancel() {
@@ -212,19 +259,32 @@ public final class SuggestionRepository {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
     }
 
+    /** Cache untuk saran ini masih berlaku: hari, target, dan posisi awal yang sama. */
+    private boolean cacheValid(SharedPreferences p, String k, double targetM,
+                               @Nullable GeoPoint position) {
+        if (!today().equals(p.getString(k + "_day", null))
+                || Math.round(targetM) != p.getLong(k + "_target", -1)) {
+            return false;
+        }
+        double lat = Double.longBitsToDouble(p.getLong(k + "_lat", 0));
+        double lon = Double.longBitsToDouble(p.getLong(k + "_lon", 0));
+        return position == null || GeoUtils.haversineM(lat, lon,
+                position.getLatitude(), position.getLongitude()) <= CACHE_RADIUS_M;
+    }
+
+    private boolean hiddenToday(long userId, RouteSuggestion.Kind kind, double targetM,
+                                @Nullable GeoPoint position) {
+        SharedPreferences p = prefs(userId);
+        String k = kind.name();
+        return p.getBoolean(k + "_hidden", false) && cacheValid(p, k, targetM, position);
+    }
+
     @Nullable
     private Route cached(long userId, RouteSuggestion.Kind kind, double targetM,
                          @Nullable GeoPoint position) {
         SharedPreferences p = prefs(userId);
         String k = kind.name();
-        if (!today().equals(p.getString(k + "_day", null))
-                || Math.round(targetM) != p.getLong(k + "_target", -1)) {
-            return null;
-        }
-        double lat = Double.longBitsToDouble(p.getLong(k + "_lat", 0));
-        double lon = Double.longBitsToDouble(p.getLong(k + "_lon", 0));
-        if (position != null && GeoUtils.haversineM(lat, lon,
-                position.getLatitude(), position.getLongitude()) > CACHE_RADIUS_M) {
+        if (p.getBoolean(k + "_hidden", false) || !cacheValid(p, k, targetM, position)) {
             return null;
         }
         List<GeoPoint> points = RouteJson.fromJson(p.getString(k + "_points", null));
@@ -251,6 +311,20 @@ public final class SuggestionRepository {
                 .putString(k + "_name", route.name)
                 .putLong(k + "_dist", Double.doubleToRawLongBits(route.distanceM))
                 .putInt(k + "_seed", route.seed)
+                .putBoolean(k + "_hidden", false)
+                .apply();
+    }
+
+    /** Saran ini tidak ditampilkan lagi hari ini (selama target dan posisi awal sama). */
+    private void hide(long userId, RouteSuggestion.Kind kind, double targetM, GeoPoint start) {
+        String k = kind.name();
+        prefs(userId).edit()
+                .putString(k + "_day", today())
+                .putLong(k + "_target", Math.round(targetM))
+                .putLong(k + "_lat", Double.doubleToRawLongBits(start.getLatitude()))
+                .putLong(k + "_lon", Double.doubleToRawLongBits(start.getLongitude()))
+                .remove(k + "_points")
+                .putBoolean(k + "_hidden", true)
                 .apply();
     }
 }

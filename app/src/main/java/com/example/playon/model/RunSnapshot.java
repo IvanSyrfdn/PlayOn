@@ -13,6 +13,7 @@ public class RunSnapshot {
     public int cadenceSpm;              // langkah per menit, -1 kalau tidak ada
     public double elevGainM;
     public boolean paused;
+    public int segment;                 // jumlah jeda sejauh ini (nomor segmen TrackPoint)
     public boolean autoPaused;          // true kalau pause karena auto-pause (lanjut sendiri saat bergerak)
     public boolean offRoute;            // true kalau sedang keluar dari garis rute
     public boolean gpsReady;            // true kalau akurasi GPS sudah cukup untuk Start

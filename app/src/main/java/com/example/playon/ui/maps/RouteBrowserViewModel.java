@@ -7,6 +7,7 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 
 import com.example.playon.R;
 import com.example.playon.coach.AiCoach;
@@ -69,6 +70,14 @@ public class RouteBrowserViewModel extends AndroidViewModel {
     /** Pesan berupa teks (validasi target dari AI search). */
     private final MutableLiveData<Event<String>> textMessage = new MutableLiveData<>();
     @Nullable private RouteRequest call;
+    /**
+     * Rencana lari yang dikirim "Mulai Lari" dan pilihan asalnya. Keduanya dijaga sinkron:
+     * menutup kartu di Maps membatalkan rute di Record, dan membatalkan/mengganti rute di Record
+     * (atau lari selesai) menutup kartu di Maps.
+     */
+    @Nullable private RunPlan sentPlan;
+    @Nullable private Selection sentSelection;
+    private final Observer<RunPlan> planObserver = this::onStorePlan;
     @Nullable private GeminiClient.Request aiCall;
     private int token;
 
@@ -78,6 +87,7 @@ public class RouteBrowserViewModel extends AndroidViewModel {
         routes = new RouteRepository(app);
         history = runs.history();
         saved = routes.savedRoutes();
+        RunSessionStore.get().plan().observeForever(planObserver);
     }
 
     public LiveData<List<RunEntity>> history() {
@@ -123,6 +133,29 @@ public class RouteBrowserViewModel extends AndroidViewModel {
             }
         }
         return dist <= 0 ? DEFAULT_PACE_SEC_PER_KM : time / (dist / 1000.0);
+    }
+
+    /** Pengguna menutup kartu rute (X atau tombol kembali): rute yang sudah dikirim ke Record ikut batal. */
+    public void cancelSelection() {
+        Selection s = selection.getValue();
+        RunSessionStore store = RunSessionStore.get();
+        if (s != null && s == sentSelection && sentPlan != null
+                && store.currentPlan() == sentPlan && !store.isActive()) {
+            store.setPlan(null);   // onStorePlan menutup kartu
+        }
+        clearSelection();
+    }
+
+    private void onStorePlan(@Nullable RunPlan plan) {
+        if (sentPlan == null || plan == sentPlan) {
+            return;
+        }
+        Selection sent = sentSelection;
+        sentPlan = null;
+        sentSelection = null;
+        if (sent != null && selection.getValue() == sent) {
+            clearSelection();
+        }
     }
 
     public void clearSelection() {
@@ -318,8 +351,14 @@ public class RouteBrowserViewModel extends AndroidViewModel {
     }
 
     private void setPlan(Selection s, Route route) {
-        RunSessionStore.get().setPlan(RunPlan.forRoute(route,
-                s.targetDistM > 0 ? s.targetDistM : route.distanceM, s.targetTimeS));
+        RunPlan plan = RunPlan.forRoute(route,
+                s.targetDistM > 0 ? s.targetDistM : route.distanceM, s.targetTimeS);
+        sentPlan = null;   // rencana lama dari Maps diganti; jangan menutup kartu ini
+        RunSessionStore.get().setPlan(plan);
+        if (RunSessionStore.get().currentPlan() == plan) {
+            sentPlan = plan;
+            sentSelection = s;
+        }
         started.setValue(new Event<>(true));
     }
 
@@ -346,6 +385,7 @@ public class RouteBrowserViewModel extends AndroidViewModel {
 
     @Override
     protected void onCleared() {
+        RunSessionStore.get().plan().removeObserver(planObserver);
         cancelCall();
         super.onCleared();
     }

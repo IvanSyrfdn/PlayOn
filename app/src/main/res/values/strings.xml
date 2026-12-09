@@ -18,15 +18,17 @@
     <string name="tab_profile">Profil</string>
 
     <!-- Persetujuan -->
-    <string name="consent_title">Sebelum mulai</string>
-    <string name="consent_body">PlayOn memakai beberapa data dari HP-mu untuk mencatat lari. Semuanya disimpan di HP ini saja.</string>
-    <string name="consent_location_title">Lokasi</string>
-    <string name="consent_location_body">Untuk peta, jarak, pace, dan jejak lari.</string>
+    <string name="consent_title">Selamat datang di PlayOn</string>
+    <string name="consent_body">Sebelum mulai lari, izinkan PlayOn memakai beberapa data dari HP-mu berikut ini.</string>
+    <string name="consent_location_title">Lokasi presisi (saat dipakai)</string>
+    <string name="consent_location_body">Merekam jalur GPS, jarak, pace, dan membuat rute loop. Hanya dipakai saat aplikasi terbuka atau sesi lari berjalan.</string>
     <string name="consent_sensor_title">Sensor gerak dan kompas</string>
-    <string name="consent_sensor_body">Untuk pause otomatis, arah hadap di peta, dan ketinggian.</string>
-    <string name="consent_activity_title">Aktivitas fisik</string>
-    <string name="consent_activity_body">Untuk menghitung langkah, kalau HP-mu punya sensor langkah.</string>
-    <string name="consent_checkbox">Saya setuju</string>
+    <string name="consent_sensor_body">Akselerometer untuk pause otomatis, kompas untuk arah hadap di peta, dan sensor tekanan untuk ketinggian.</string>
+    <string name="consent_activity_title">Aktivitas fisik, notifikasi, dan baterai</string>
+    <string name="consent_activity_body">Hitung langkah (opsional), notifikasi selama lari, dan pengecualian hemat baterai agar lari tetap terekam saat layar mati.</string>
+    <string name="consent_continue">Lanjutkan &amp; atur izin</string>
+    <string name="consent_note">Semua data akun dan lari tersimpan di HP ini saja.</string>
+    <string name="consent_checkbox">Saya setuju dengan penggunaan data lokasi dan sensor untuk PlayOn.</string>
 
     <!-- Izin -->
     <string name="perm_step">%1$d dari %2$d</string>
@@ -42,19 +44,26 @@
     <string name="perm_battery_body">Supaya lari tetap tercatat saat layar mati. Beberapa HP (Xiaomi, Oppo, Vivo) menghentikan aplikasi di latar belakang.</string>
 
     <!-- Login -->
-    <string name="login_title">Masuk</string>
-    <string name="login_subtitle">Lanjutkan catatan larimu.</string>
-    <string name="login_no_account">Belum punya akun?</string>
-    <string name="login_to_register">Daftar</string>
-    <string name="register_title">Buat akun</string>
+    <string name="login_title">Masuk ke akun lokal</string>
+    <string name="login_subtitle">Riwayat lari dan rute tersimpan dipisahkan per akun di perangkat ini.</string>
+    <string name="register_title">Buat akun baru</string>
     <string name="register_subtitle">Akun disimpan di HP ini saja.</string>
-    <string name="register_submit">Buat akun</string>
+    <string name="register_submit">Buat akun &amp; masuk</string>
     <string name="register_photo">Pilih foto profil (opsional)</string>
     <string name="field_name">Nama tampilan</string>
+    <string name="field_username_unique">Username (unik di HP ini)</string>
+    <string name="field_password_min">Password (min. 6 karakter)</string>
+    <string name="auth_tab_sign_in">Masuk</string>
+    <string name="auth_tab_register">Daftar</string>
+    <string name="auth_or">atau</string>
+    <string name="login_guest_note">Mode tamu hanya menampilkan peta dan posisimu. Merekam lari dan menyimpan rute perlu akun lokal.</string>
+    <string name="register_photo_title">Foto profil (opsional)</string>
+    <string name="register_photo_body">Pilih dari galeri atau pakai inisial nama.</string>
+    <string name="register_photo_pick">Pilih dari galeri →</string>
+    <string name="register_note">Password di-hash di HP ini (PBKDF2 + salt acak). Akun hanya tersimpan di HP ini.</string>
     <string name="field_username">Username</string>
     <string name="field_password">Password</string>
     <string name="field_username_helper">Huruf, angka, titik, atau garis bawah</string>
-    <string name="field_password_helper">Minimal 6 karakter</string>
     <string name="field_username_required">Isi username.</string>
     <string name="field_password_required">Isi password.</string>
     <string name="auth_loading">Memproses…</string>
@@ -70,11 +79,22 @@
     <string name="login_guest">Lanjut tanpa akun</string>
 
     <!-- Mode tamu -->
-    <string name="guest_prompt_title">Masuk dulu, yuk</string>
+    <string name="guest_prompt_title">Masuk untuk melanjutkan</string>
+    <string name="guest_prompt_action">Masuk atau daftar</string>
+    <string name="guest_prompt_later">Nanti saja</string>
     <string name="guest_prompt_record">Masuk untuk merekam lari dan menyimpan hasilnya.</string>
     <string name="guest_prompt_generic">Fitur ini butuh akun supaya datamu tersimpan.</string>
     <string name="home_guest_title">Catat setiap larimu</string>
-    <string name="home_guest_body">Masuk untuk melihat grafik mingguan, streak, dan saran rute.</string>
+    <string name="home_guest_body">Masuk atau buat akun lokal untuk merekam lari dan menyimpan hasilnya di HP ini.</string>
+    <string name="home_guest_tag">MODE TAMU</string>
+    <string name="home_guest_features">SETELAH MASUK</string>
+    <string name="home_guest_f1_title">Grafik mingguan</string>
+    <string name="home_guest_f1_body">Jarak per hari, total, dan statistik bulanan.</string>
+    <string name="home_guest_f2_title">Streak ramah rest day</string>
+    <string name="home_guest_f2_body">Boleh istirahat sampai 2 hari tanpa streak putus.</string>
+    <string name="home_guest_f3_title">Saran rute di sekitarmu</string>
+    <string name="home_guest_f3_body">Rute loop sesuai target jarak, dibuat otomatis.</string>
+    <string name="home_guest_map">Lihat peta dulu</string>
 
     <!-- Peta -->
     <string name="map_type">Jenis peta</string>
@@ -97,15 +117,16 @@
     <string name="record_unit_km">km</string>
     <string name="record_unit_pace">/km</string>
     <string name="record_start">Start</string>
-    <string name="record_pause">Pause</string>
+    <string name="record_pause">Jeda</string>
     <string name="record_resume">Lanjut</string>
     <string name="record_finish">Selesai</string>
     <string name="record_settings">Setting</string>
-    <string name="record_add_route">Rute</string>
+    <string name="record_add_route">Tambah rute</string>
     <string name="record_gps_searching">Mencari GPS…</string>
     <string name="record_gps_ready">GPS siap</string>
     <string name="record_gps_weak">Sinyal GPS lemah</string>
     <string name="record_gps_off">Lokasi belum diizinkan</string>
+    <string name="record_location_off">Lokasi HP mati · Ketuk untuk menyalakan</string>
     <string name="record_status_paused">Dijeda</string>
     <string name="record_status_auto_paused">Pause otomatis</string>
     <string name="record_route_selected">Rute terpilih</string>
@@ -128,6 +149,10 @@
     <string name="record_discard_body">Data lari ini akan dihapus dan tidak bisa dikembalikan.</string>
     <string name="record_saved">Lari tersimpan</string>
     <string name="record_discarded">Lari dibuang</string>
+    <string name="summary_streak_note">Belum masuk streak. Hari lari dihitung kalau minimal 1 km atau 10 menit.</string>
+    <string name="record_too_short_title">Lari terlalu pendek</string>
+    <string name="record_too_short_body">Baru %1$s km dalam %2$s. Lari disimpan kalau minimal 250 m dan 5 menit.</string>
+    <string name="record_too_short_toast">Lari terlalu pendek (minimal 250 m dan 5 menit), tidak disimpan</string>
     <string name="record_error_location">Lokasi tidak bisa dipakai. Izinkan lokasi lalu coba lagi.</string>
     <string name="record_error_save">Lari tidak bisa disimpan. Masuk ke akunmu dulu.</string>
     <string name="record_no_gps_hardware">HP ini tidak punya GPS, jadi lari tidak bisa direkam.</string>
@@ -166,6 +191,14 @@
 
     <!-- Pilih Rute -->
     <string name="picker_title">Pilih Rute</string>
+    <string name="picker_distance_label">Jarak (km)</string>
+    <string name="picker_time_label">Target waktu (menit)</string>
+    <string name="picker_validation_hint">Jarak 0,5–42,2 km · pace 2:30–15:00 /km</string>
+    <string name="picker_tab_suggest">Saran rute</string>
+    <string name="picker_tab_saved">Rute tersimpan</string>
+    <string name="picker_tab_saved_count">Rute tersimpan (%1$d)</string>
+    <string name="picker_saved_empty">Belum ada rute tersimpan. Simpan rute dari ringkasan lari atau dari Maps.</string>
+    <string name="picker_use">Pilih</string>
     <string name="picker_new_loop">Rute loop baru</string>
     <string name="picker_new_loop_body">Mulai dan selesai di posisimu sekarang.</string>
     <string name="picker_distance">Jarak</string>
@@ -213,7 +246,7 @@
     <string name="summary_splits_unit">/km</string>
     <string name="summary_split_km">Km %1$d</string>
     <string name="summary_splits_empty">Pace per km muncul setelah lari minimal 1 km.</string>
-    <string name="summary_done">Selesai</string>
+    <string name="summary_done">Selesai &amp; kembali</string>
     <string name="summary_delete">Hapus lari</string>
     <string name="summary_delete_title">Hapus lari ini?</string>
     <string name="summary_delete_body">Jejak dan statistiknya ikut terhapus dan tidak bisa dikembalikan.</string>
@@ -228,6 +261,10 @@
     <string name="activities_empty_body">Lari pertamamu akan muncul di sini.</string>
     <string name="activities_start">Mulai lari</string>
     <string name="activities_tag_route">Rute</string>
+    <plurals name="activities_month_summary">
+        <item quantity="one">%1$d lari · %2$s km</item>
+        <item quantity="other">%1$d lari · %2$s km</item>
+    </plurals>
     <string name="activities_item_description">%1$s, %2$s. %3$s km dalam %4$s</string>
 
     <!-- Beranda -->
@@ -250,6 +287,9 @@
 
     <!-- Profil: statistik -->
     <string name="profile_elev">Elevasi (m)</string>
+    <string name="profile_total_runs">Total lari</string>
+    <string name="profile_total_km">Total km</string>
+    <string name="profile_total_streak">Hari streak</string>
     <string name="profile_activities_none">Belum ada lari</string>
     <plurals name="profile_activities_count">
         <item quantity="one">%1$d lari tercatat</item>
@@ -316,6 +356,7 @@
     <string name="maps_item_subtitle">%1$s km · %2$s</string>
     <string name="guest_prompt_maps">Masuk untuk mencari rute, melihat riwayat, dan menyimpan rute favorit.</string>
     <string name="summary_save_route">Simpan rute</string>
+    <string name="summary_route_saved">Tersimpan</string>
     <string name="summary_unsave_route">Hapus dari Saved</string>
     <string name="picker_saved">RUTE TERSIMPAN</string>
 
@@ -335,6 +376,43 @@
     <string name="coach_minutes">%1$d menit</string>
     <string name="coach_seconds">%1$d detik</string>
     <string name="record_off_route">Keluar rute</string>
+    <string name="coach_card_km">Km %1$d · %2$s /km</string>
+    <string name="coach_card_slow">rata-rata %1$s lebih lambat dari target</string>
+    <string name="coach_card_fast">rata-rata %1$s lebih cepat dari target</string>
+
+    <!-- Record (Ref2) -->
+    <string name="record_label_time">Waktu</string>
+    <string name="record_label_duration">Durasi lari</string>
+    <string name="record_label_duration_paused">Durasi (berhenti)</string>
+    <string name="record_label_distance">Jarak (km)</string>
+    <string name="record_label_avg_pace">Pace rata-rata</string>
+    <string name="record_label_current_pace">Pace kini</string>
+    <string name="record_label_avg">Rata-rata</string>
+    <string name="record_label_segment">Segmen</string>
+    <string name="record_segment_value">#%1$d</string>
+    <string name="record_pace_with_unit">%1$s /km</string>
+    <string name="record_extra_steps">Langkah: %1$s</string>
+    <string name="record_extra_steps_cadence">Langkah: %1$s (%2$d spm)</string>
+    <string name="record_extra_elevation">Elevasi: +%1$d m</string>
+    <string name="record_extra_separator">"  ·  "</string>
+    <string name="record_pause_title_auto">Dijeda otomatis (auto-pause)</string>
+    <string name="record_pause_body_auto">Diam %1$d dtk · Bergerak 3 dtk untuk lanjut otomatis</string>
+    <string name="record_pause_title">Dijeda</string>
+    <string name="record_pause_body">Ketuk Lanjut untuk meneruskan lari</string>
+    <string name="record_pause_note">Waktu berhenti tidak dihitung di split per km. Pengingat muncul setelah 2 menit jeda.</string>
+    <string name="record_coach_tag">Coach</string>
+    <string name="record_coach_target">Target pace %1$s /km</string>
+    <string name="record_route_tag">Rute</string>
+    <string name="chip_gps_ready">GPS SIAP · %1$d m</string>
+    <string name="chip_gps_searching">MENCARI GPS…</string>
+    <string name="chip_gps_weak">GPS LEMAH</string>
+    <string name="chip_gps_weak_acc">GPS LEMAH · %1$d m</string>
+    <string name="chip_gps_off">IZIN LOKASI BELUM ADA</string>
+    <string name="chip_location_off">LOKASI HP MATI · KETUK</string>
+    <string name="chip_off_route">KELUAR RUTE</string>
+    <string name="chip_live">MEREKAM · GPS %1$d m</string>
+    <string name="chip_live_no_gps">MEREKAM</string>
+    <string name="chip_auto_pause">AUTO-PAUSE %1$ds</string>
 
     <!-- Pemulihan sesi (Task 17) -->
     <string name="recover_title">Lari belum selesai</string>

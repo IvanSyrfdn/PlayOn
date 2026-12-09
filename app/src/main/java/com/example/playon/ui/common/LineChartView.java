@@ -23,6 +23,8 @@ import com.example.playon.R;
  * Grafik garis jarak per hari (plan master bagian 11 dan 15), tanpa library chart.
  * Garis magenta dengan area lembut di bawahnya, titik di setiap hari yang sudah lewat, dan chip
  * angka navy di atas satu titik yang disorot. Hari setelah hari ini tidak digambar.
+ * Mode batang ({@link #setBars}) untuk rentang panjang seperti sebulan, karena garis yang
+ * turun ke nol di setiap hari istirahat sulit dibaca.
  */
 public class LineChartView extends View {
 
@@ -38,6 +40,7 @@ public class LineChartView extends View {
     private ValueFormatter formatter = v -> String.valueOf(v);
     private double minScale = 1;
     private boolean sparseDots;          // grafik bulanan: titik hanya di hari yang ada lari
+    private boolean bars;                // gambar batang, bukan garis
 
     private final Paint linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint areaPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -48,6 +51,8 @@ public class LineChartView extends View {
     private final Paint chipPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint chipText = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint guidePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint barPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint stubPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
     private final Path area = new Path();
     private final RectF rect = new RectF();
@@ -63,6 +68,7 @@ public class LineChartView extends View {
     private final float chipPadV;
     private final float chipRadius;
     private final float chipGap;
+    private final float barMaxWidth;
     @Nullable private final Typeface labelFont;
     @Nullable private final Typeface labelFontBold;
 
@@ -81,6 +87,10 @@ public class LineChartView extends View {
         chipPadV = getResources().getDimension(R.dimen.space_xs);
         chipRadius = getResources().getDimension(R.dimen.radius_xs);
         chipGap = getResources().getDimension(R.dimen.space_sm);
+        barMaxWidth = getResources().getDimension(R.dimen.chart_bar_max_width);
+        barPaint.setStyle(Paint.Style.FILL);
+        stubPaint.setStyle(Paint.Style.FILL);
+        stubPaint.setColor(outline);
 
         linePaint.setStyle(Paint.Style.STROKE);
         linePaint.setColor(brand);
@@ -144,6 +154,12 @@ public class LineChartView extends View {
         invalidate();
     }
 
+    /** Batang per hari (rentang panjang). Hari tanpa nilai tampil sebagai titik kecil di garis dasar. */
+    public void setBars(boolean bars) {
+        this.bars = bars;
+        invalidate();
+    }
+
     private String buildDescription() {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i <= lastIndex && i < values.length; i++) {
@@ -188,6 +204,11 @@ public class LineChartView extends View {
         canvas.drawLine(left, bottom, right, bottom, gridPaint);
         float mid = (top + bottom) / 2f;
         canvas.drawLine(left, mid, right, mid, gridPaint);
+
+        if (bars) {
+            drawBars(canvas, n, left, right, top, bottom, max, fm, cfm, chipHeight);
+            return;
+        }
 
         float step = n > 1 ? (right - left) / (n - 1) : 0;
         float[] xs = new float[n];
@@ -248,6 +269,63 @@ public class LineChartView extends View {
             float cx = Math.max(getPaddingLeft() + w / 2f,
                     Math.min(getWidth() - getPaddingRight() - w / 2f, xs[highlight]));
             float chipBottom = ys[highlight] - dotRadius * 1.4f - chipGap;
+            rect.set(cx - w / 2f, chipBottom - chipHeight, cx + w / 2f, chipBottom);
+            canvas.drawRoundRect(rect, chipRadius, chipRadius, chipPaint);
+            canvas.drawText(text, cx, rect.top + chipPadV - cfm.ascent, chipText);
+        }
+    }
+    private void drawBars(Canvas canvas, int n, float left, float right, float top, float bottom,
+                          double max, Paint.FontMetrics fm, Paint.FontMetrics cfm, float chipHeight) {
+        float step = n > 1 ? (right - left) / (n - 1) : 0;
+        float barW = Math.min(barMaxWidth, Math.max(dotRadius, step * 0.6f));
+        float radius = barW / 2f;
+        float stub = dotRingWidth;
+        float[] xs = new float[n];
+        float[] ys = new float[n];
+        for (int i = 0; i < n; i++) {
+            xs[i] = n > 1 ? left + i * step : (left + right) / 2f;
+            float h = (float) ((values[i] / max) * (bottom - top));
+            ys[i] = bottom - Math.max(h, barW);
+            if (i > lastIndex || values[i] <= 0) {
+                // Hari kosong / belum lewat: titik kecil di garis dasar.
+                stubPaint.setColor(i > lastIndex ? gridPaint.getColor()
+                        : ColorUtils.setAlphaComponent(inkTertiary, 0x99));
+                canvas.drawCircle(xs[i], bottom - stub, stub, stubPaint);
+                continue;
+            }
+            boolean strong = i == highlight || i == lastIndex;
+            barPaint.setColor(strong ? brand : ColorUtils.setAlphaComponent(brand, 0x59));
+            rect.set(xs[i] - barW / 2f, ys[i], xs[i] + barW / 2f, bottom);
+            canvas.drawRoundRect(rect, radius, radius, barPaint);
+        }
+
+        float labelY = getHeight() - getPaddingBottom() - fm.descent;
+        for (int i = 0; i < n && i < labels.length; i++) {
+            if (labels[i] == null) {
+                continue;
+            }
+            boolean today = i == lastIndex;
+            labelPaint.setColor(today ? brand : i > lastIndex ? inkTertiary : inkSecondary);
+            labelPaint.setTypeface(today ? labelFontBold : labelFont);
+            canvas.drawText(labels[i], xs[i], labelY, labelPaint);
+        }
+
+        if (highlight >= 0 && highlight <= lastIndex && values[highlight] > 0) {
+            String text = formatter.format(values[highlight]);
+            float w = chipText.measureText(text) + 2 * chipPadH;
+            float cx = Math.max(getPaddingLeft() + w / 2f,
+                    Math.min(getWidth() - getPaddingRight() - w / 2f, xs[highlight]));
+            // Chip di atas batang tertinggi yang tertutup lebarnya, supaya tidak menimpa batang tetangga.
+            float barTop = ys[highlight];
+            for (int i = 0; i <= lastIndex && i < n; i++) {
+                if (values[i] > 0 && Math.abs(xs[i] - cx) < w / 2f + barW / 2f) {
+                    barTop = Math.min(barTop, ys[i]);
+                }
+            }
+            float chipBottom = barTop - chipGap;
+            if (barTop < ys[highlight]) {
+                canvas.drawLine(xs[highlight], chipBottom, xs[highlight], ys[highlight], guidePaint);
+            }
             rect.set(cx - w / 2f, chipBottom - chipHeight, cx + w / 2f, chipBottom);
             canvas.drawRoundRect(rect, chipRadius, chipRadius, chipPaint);
             canvas.drawText(text, cx, rect.top + chipPadV - cfm.ascent, chipText);

@@ -2,16 +2,17 @@
 
 Dec 9, 2026
 
-Baca file ini dulu sebelum mengerjakan brief task mana pun di folder `docs/tasks/`. Isinya kondisi kode setelah Task 2 sampai 9 dan brief "Cek Ulang Peta dan Desain", aturan kerja, dan cara verifikasi.
+Baca file ini dulu sebelum mengerjakan brief task mana pun di folder `docs/tasks/`. Isinya kondisi kode setelah semua task di plan master (Task 1 sampai 18) selesai, aturan kerja, cara verifikasi, dan daftar pekerjaan berikutnya (bagian 6).
 
 ## 1. Sumber kebenaran
 
 1. `docs/PlayOn Plan Master.md` (Draf 3): rencana utama. Ikuti ini. Keputusan 9 Desember (Record layar penuh, mode tamu tidak diingat, peta MapLibre + OpenFreeMap, acuan desain Opsi 7, tombol Mulai Lari di Maps) sudah dimasukkan ke bagian 1, 3, 6, 15, dan 19.
 2. `docs/PlayOn Catatan Keputusan.md`: log keputusan, dipakai kalau plan kurang jelas.
-3. **Acuan desain:** `docs/design/referensi/Opsi 7 — Velocity Light (Refined UX × Line Chart).svg`. Boleh disempurnakan demi UX; pedomannya di plan master bagian 15.
+3. **Acuan desain:** `docs/design/referensi/Opsi 7 — Velocity Light (Refined UX × Line Chart).svg` untuk gaya (warna, font, komponen). Boleh disempurnakan demi UX; pedomannya di plan master bagian 15.
+   - **Acuan tata letak terbaru:** `docs/design/referensi/Ref2.svg`, mockup 12 layar milik pemilik repo (Persetujuan, Login, Daftar, popup tamu, Beranda, Maps, Pilih Rute, Setting Record, Record siap/aktif/auto-pause, Summary). Gaya sama dengan Opsi 7. Render dengan Edge headless (bagian 4) di ukuran aslinya, 1858 × 2870.
 4. **Ritme kerja** (belum tertulis di plan): kerjakan task berurutan sampai selesai tanpa berhenti di tiap langkah. Berhenti hanya untuk keputusan produk. Lapor di akhir.
 
-Abaikan `docs/PlayOn Rencana Implementasi (Revisi).md` dan `docs/PlayOn Ringkasan Plan.md` karena sudah usang.
+Abaikan isi `docs/norelevant/` (plan lama yang sudah usang). Folder itu dan `Ref1.svg` (kumpulan screenshot app lain, 20 MB) ada di `.gitignore`, jadi tidak ada di GitHub.
 
 ## 2. Aturan
 
@@ -25,7 +26,7 @@ Abaikan `docs/PlayOn Rencana Implementasi (Revisi).md` dan `docs/PlayOn Ringkasa
 
 ## 3. Kondisi kode saat ini
 
-Build hijau, 229 unit test lulus, 5 test Room (instrumented) lulus di emulator. Package di `app/src/main/java/com/example/playon/`:
+Build hijau, 234 unit test lulus, 6 test Room (instrumented) lulus di emulator. Package di `app/src/main/java/com/example/playon/`:
 
 | Package | Isi yang sudah ada |
 | --- | --- |
@@ -119,10 +120,76 @@ Task 15 **sudah selesai** (9 Desember):
 - **Evaluasi sesi:** kartu di Summary. Jawaban Gemini disimpan ke `runs.aiSummary`; teks cadangan tidak disimpan, jadi dicoba lagi saat Summary dibuka online.
 - **Saran rute (tanpa Gemini):** `data.SuggestionRepository` (satu instance; favorit dari `RunDao.favoriteRoute`, loop ORS di-cache per hari di `suggest_<userId>` selama posisi bergeser < 500 m), `ui.common.SuggestionRows` + `RouteThumbView`. Beranda: ketuk kartu → tab Maps lewat `ui.maps.MapsRequest`. Pilih Rute: tombol "Pilih".
 
-Berikutnya: update UI ke Ref2 (mulai dari Record).
-
-**Pengingat untuk pemilik repo (belum dikerjakan):** tambahkan petunjuk di README untuk anggota kelompok yang clone repo. `local.properties` tidak ikut ter-push, jadi mereka harus menambah sendiri `ORS_KEY=` (daftar di openrouteservice.org, dipakai lewat `api.heigit.org`) dan `GEMINI_KEY=` (Google AI Studio) dengan key masing-masing, lalu Sync Gradle. Acuan tata letak terbaru: `docs/design/referensi/Ref2.svg` (mockup 12 layar milik pemilik repo).
-
 Kalau brief-nya belum ada, kerjakan langsung dari plan master dan file ini.
 
 Setiap brief bisa dikerjakan di chat baru. Di akhir setiap task, laporkan: yang selesai, hasil test, yang diuji di emulator, keputusan teknis kecil yang diambil, dan yang perlu dicek di HP asli.
+
+## 6. Status repo dan pekerjaan berikutnya
+
+### Repo
+
+- Semua kode sampai Task 15 sudah di-push ke GitHub, branch `master` (9 Desember). Push dilakukan pemilik repo; aturan "jangan jalankan git" tetap berlaku untuk agent.
+- `README.md` sudah ada: judul proyek, Kelompok 5 (nama dan NRP), fitur, sensor, cara menjalankan, cara mengisi `ORS_KEY` dan `GEMINI_KEY` di `local.properties`, perintah test, struktur package, dan keterbatasan. Kalau fitur berubah, perbarui README juga.
+- `.gitignore` mengabaikan `local.properties`, `/.idea/`, `.claude/`, `build`, `.gradle`, `*.apk`, `*.aab`, `*.jks`, `*.keystore`, `*.db`, `docs/norelevant/`, dan `docs/design/referensi/Ref1.svg`. `.idea/` sempat ter-commit sebelum di-ignore; kalau masih ada di GitHub, pemilik repo mengeluarkannya dengan `git rm -r --cached .idea`.
+- Sudah dicek: tidak ada API key di file mana pun selain `local.properties`.
+- VS Code menampilkan peringatan "not on the classpath" dan garis merah di file Java karena ekstensi Java-nya tidak membaca proyek Android. Abaikan; patokannya `./gradlew test assembleDebug`.
+
+### Bug yang sudah diperbaiki (9 Desember)
+
+1. **Hitungan "Rute favorit" tidak bertambah.** `RouteRepository.insert` dan `save` sekarang mencari dulu rute dengan sumber dan `pointsJson` yang sama (`RouteDao.findSame`, pengganti `findRecorded`), jadi rute saran dari cache yang dipakai berulang tetap satu baris. Diuji di emulator: dua lari dengan "Jaga streak" yang sama (dengan force-stop di antaranya) memakai `routeId` yang sama, dan kartu favorit menampilkan "2x dipakai". Test Room baru: `ruteSaranYangSama_terhitungSatuFavorit`.
+2. **Panjang rute ORS meleset jauh.** `RouteLengthCorrector`:
+   - setelah ada hasil yang kepanjangan dan kependekan, panjang berikutnya diinterpolasi di antara keduanya (sebelumnya dikali terus sehingga berayun);
+   - kalau setelah 3 kali ulang masih meleset > 15 %, dicoba satu seed lain (`MAX_SEEDS = 2`), mulai dari rasio terbaik; maksimal 8 request per rute;
+   - panjang yang sudah pernah diminta dengan seed yang sama tidak diminta lagi (langsung seed lain).
+   Di ITS: target 2,1 km yang dulu berakhir di 2,93 km sekarang dapat 2,23 km. Log `RouteRepository` menampilkan seed tiap percobaan.
+   - Saran rute: `RouteSuggester.levelUpIsLonger` (rute "Naik level" minimal 10 % lebih panjang dari rute "Jaga streak"). Kalau tidak, "Naik level" dibuat ulang sekali dengan seed lain; kalau tetap tidak, kartunya disembunyikan hari itu (`LEVEL_UP_hidden` di cache `suggest_<userId>`).
+3. **Saran rute dibuat dari lokasi basi** (ditemukan saat uji). Posisi pertama dari `LocationRepository` bisa berupa `getLastLocation` dari tempat lain. Beranda dan Pilih Rute sekarang menunggu posisi yang masih baru (≤ 2 menit, akurasi ≤ 200 m, `LocationRepository.isFresh`) sebelum membuat rute saran.
+
+4. **Lokasi HP mati: titik posisi tidak muncul sampai app ditutup.** `LocationRepository.LocationLiveData` sekarang mendengar `PROVIDERS_CHANGED_ACTION` dan memulai ulang update saat lokasi dinyalakan; ada juga `locationEnabled()` (LiveData) dan `isLocationEnabled()`. `ui/common/LocationSettingsPrompt` menampilkan dialog "nyalakan lokasi" bawaan Google Play services (cadangan: halaman Setelan Lokasi), otomatis sekali per proses saat Maps/Record dibuka dengan lokasi mati, dan setiap kali tombol lokasi saya, START, atau chip status ditekan saat lokasi mati. Chip Record: "Lokasi HP mati". Diuji di emulator (`cmd location set-location-enabled false/true`).
+
+### UI Ref2 (9 Desember)
+
+Sudah disesuaikan dengan `docs/design/referensi/Ref2.svg` dan dicek di emulator:
+
+- **Record** (layar 09–11): peta di atas panel, chip `Widget.PlayOn.MapStatus` (GPS siap / lemah / LIVE / auto-pause), waktu besar `TextAppearance.PlayOn.Hero`, kartu coach (`RunSessionStore.coachLine`, diisi `RunCoach` walau coach suara mati), banner auto-pause oranye, tombol `Widget.PlayOn.Button.Record` (+ `.Navy`) dan `Widget.PlayOn.RecordTile` (Setting, Tambah rute). `RunSnapshot.segment` untuk "SEGMEN #n".
+- **Pilih Rute** (07): label di atas field (`Widget.PlayOn.FieldLabel`, `Widget.PlayOn.TextField.Plain`), baris validasi di bawah tombol, tab "Saran rute | Rute tersimpan (n)", rute tersimpan sebagai kartu `item_route_pick` dengan tombol "Pilih".
+- **Masuk / Daftar** (02–03): tab Masuk | Daftar (`view_auth_tabs`; Daftar dibuka dari Masuk, tab Masuk kembali), field putih `Widget.PlayOn.TextField.Plain.Surface`, pemisah "atau", catatan mode tamu, kartu foto profil, catatan PBKDF2.
+- **Persetujuan** (01): header navy dengan hiasan lintasan, tiap izin dalam kartu ikon, tombol "Lanjutkan & atur izin". Belum dilihat di emulator karena layar ini hanya muncul di instalasi baru.
+- **Ringkasan** (12): tombol "Simpan rute"/"Tersimpan" bergaris (`Widget.PlayOn.Button.Outline`), tombol "Selesai & kembali" navy (`Widget.PlayOn.Button.Navy`).
+- **Global**: tombol utama bersudut `Shape.PlayOn.Medium` (bukan pil), tombol kembali `Widget.PlayOn.BackButton` (kotak, ikon chevron) dengan header `paddingStart = screen_padding`, pilihan bersegmen aktif navy (`color/segment_*`), kartu saran terpisah dengan ikon tag (api / petir).
+
+- **Logo**: `docs/design/logo/PlayOn-Logo.svg` dipakai sebagai vector `drawable/logo_playon` (navy, lewat `view_logo` di Beranda, Masuk, Daftar) dan `logo_playon_inverse` (putih, header Persetujuan). Tinggi lewat `dimen/logo_height` dan `logo_height_lg`. Logo lama `ic_logo_mark` dan style `Wordmark` dihapus. Ikon launcher masih panah putih di magenta.
+
+### Penyelesaian UI (9 Desember malam)
+
+- **Logo:** viewport `logo_playon`/`logo_playon_inverse` diperlebar (180 × 80) karena cincin "O" terpotong di kanan. Di versi inverse, garis lintasan dan celah tangkai berwarna navy (warna latar), bukan putih.
+- **Ikon launcher:** tanda "On" dari logo di atas navy (`ic_launcher_foreground`, `ic_launcher_background`), plus `ic_launcher_monochrome` untuk themed icon. File `mipmap-*/ic_launcher*.webp` bawaan template dihapus (minSdk 26 cukup `mipmap-anydpi`). Splash screen Android 12+ memakai tanda yang sama (`values-v31/themes.xml`).
+- **Mode tamu:** popup login kustom (`dialog_guest_login`, ikon gembok, "Masuk atau daftar" / "Nanti saja") lewat `Navigator.requireLogin`. Beranda tamu: kartu navy bertag "MODE TAMU", kartu "Setelah masuk" (grafik, streak, saran rute), tombol "Lihat peta dulu".
+- **Profil:** kepala profil jadi kartu navy dengan total sepanjang waktu (jumlah lari, total km, hari streak). Grafik bulanan memakai mode batang `LineChartView.setBars(true)`; chip angka naik di atas batang tetangga yang tertutup.
+- **Activities:** dikelompokkan per bulan (`item_activity_header`, "7 lari · 32,0 km") dan tiap lari punya thumbnail jejak (`RouteThumbView`, TrackPoint dimuat sekali per run).
+- **Maps:** baris History/Saved memakai thumbnail bentuk rute. Garis rute/jejak sekarang disisipkan di atas bangunan 3D (`fill-extrusion`) style Liberty; sebelumnya tertutup bangunan.
+- **Izin:** penanda langkah berupa batang (`perm_progress`) di samping "1 dari 3".
+
+### Keputusan 9 Desember malam
+
+- **AI search tetap seperti sekarang** (pilihan A): parser dulu, Gemini hanya kalau kalimat tidak berisi jarak.
+- **Lari pendek** (`domain.RunLength`, dites): disimpan hanya kalau ≥ 250 m **dan** ≥ 5 menit. Di bawah itu dialog Selesai berganti jadi "Lari terlalu pendek" (Lanjut lari / Buang). Selesai dari notifikasi dan "Simpan" di dialog pemulihan membuang lari itu dengan toast.
+- **Streak tetap "atau"** (≥ 1 km atau ≥ 10 menit). Lari yang tersimpan tapi belum memenuhi syarat menampilkan catatan "Belum masuk streak" di Summary.
+- **Sinkron rute Maps ↔ Record:** `RouteBrowserViewModel` mengingat rencana yang dikirim "Mulai Lari". Menutup kartu di Maps (X atau back) membatalkan rute di Record; membatalkan/mengganti rute di Record atau lari selesai menutup kartu di Maps.
+- **Kartu saran sebelum lari:** setelah ditutup, kartu hanya tetap tertutup untuk rute itu dan "Rute lain"-nya. Memilih rute lagi menampilkannya lagi dari cache (tanpa panggilan Gemini baru). Sebelumnya kartu tertutup selamanya untuk target jarak/waktu yang sama.
+
+### Belum diuji
+
+- **Prompt saran sebelum lari versi baru** (maksimal 2 kalimat, angka pakai digit) belum dicoba ke Gemini sungguhan. Versi pertama terpotong di 5 baris dan menulis angka dengan huruf.
+- **Evaluasi sesi dari Gemini** untuk lari ≥ 1 km saat online. Yang sudah diuji hanya teks cadangan saat offline.
+- **AI search dengan kalimat di luar lari** ("berapa 2+2", "resep nasi goreng"). Prompt menyuruh Gemini mengisi `distanceM` 0, lalu app menampilkan "Belum paham maksudnya…". Jawaban search tidak pernah ditampilkan sebagai teks; hanya angka dari JSON yang dipakai, dan hasilnya tetap lewat `RunValidator`.
+- **Hemat kuota Gemini:** pemilik repo minta pengujian Gemini sungguhan dibatasi 1–2 panggilan per sesi. Pakai mode pesawat (`adb shell cmd connectivity airplane-mode enable`) untuk menguji jalur cadangan tanpa memakai kuota.
+
+### Catatan lain dari Task 15
+
+- `preference` dari AI search (misalnya "santai") dibaca tapi belum dipakai untuk membentuk rute, karena `round_trip` ORS tidak mendukungnya.
+
+### Urutan berikutnya
+
+1. Uji alur penuh di HP asli: login, pilih rute, lari ≥ 1 km dengan layar mati, Summary (evaluasi Gemini), Activities, serta Step Counter, barometer, dan kompas yang tidak ada di emulator. Sekalian cek layar persetujuan (instal bersih) dan dialog lokasi mati.
+2. Sudah diputuskan dan dikerjakan (9 Desember): lari di bawah 250 m **atau** di bawah 5 menit tidak bisa disimpan (lihat "Keputusan 9 Desember malam").

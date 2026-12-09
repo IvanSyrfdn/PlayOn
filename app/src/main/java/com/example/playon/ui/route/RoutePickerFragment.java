@@ -59,6 +59,7 @@ public class RoutePickerFragment extends Fragment {
     private MaterialButton generateButton;
     private EditText searchInput;
     private MaterialButton searchButton;
+    private int savedCount;
 
     @Nullable
     @Override
@@ -135,6 +136,14 @@ public class RoutePickerFragment extends Fragment {
             }
         });
         ViewGroup suggestList = view.findViewById(R.id.picker_suggest_list);
+        com.google.android.material.button.MaterialButtonToggleGroup tabs =
+                view.findViewById(R.id.picker_tabs);
+        tabs.addOnButtonCheckedListener((group, id, checked) -> {
+            if (checked) {
+                renderTab(view, id == R.id.picker_tab_saved);
+            }
+        });
+        renderTab(view, tabs.getCheckedButtonId() == R.id.picker_tab_saved);
         vm.suggestions().observe(getViewLifecycleOwner(),
                 list -> SuggestionRows.render(suggestList, list, true, this::useSuggestion));
         vm.error().observe(getViewLifecycleOwner(), e -> {
@@ -299,25 +308,38 @@ public class RoutePickerFragment extends Fragment {
         }
         ViewGroup list = root.findViewById(R.id.picker_saved_list);
         list.removeAllViews();
-        boolean any = routes != null && !routes.isEmpty();
-        list.setVisibility(any ? View.VISIBLE : View.GONE);
-        root.findViewById(R.id.picker_saved_label).setVisibility(any ? View.VISIBLE : View.GONE);
-        if (!any) {
-            return;
-        }
+        int count = routes == null ? 0 : routes.size();
+        ((TextView) root.findViewById(R.id.picker_tab_saved)).setText(count == 0
+                ? getString(R.string.picker_tab_saved)
+                : getString(R.string.picker_tab_saved_count, count));
         LayoutInflater inflater = LayoutInflater.from(requireContext());
-        for (RouteEntity e : routes) {
-            View row = inflater.inflate(R.layout.item_route, list, false);
-            ((TextView) row.findViewById(R.id.route_item_title)).setText(
+        for (int i = 0; i < count; i++) {
+            RouteEntity e = routes.get(i);
+            View row = inflater.inflate(R.layout.item_route_pick, list, false);
+            ((TextView) row.findViewById(R.id.route_pick_title)).setText(
                     e.name == null ? getString(R.string.maps_saved_title) : e.name);
             long ts = e.lastUsedTs > 0 ? e.lastUsedTs : e.createdTs;
-            ((TextView) row.findViewById(R.id.route_item_subtitle)).setText(getString(
+            ((TextView) row.findViewById(R.id.route_pick_subtitle)).setText(getString(
                     R.string.maps_item_subtitle, RunFormat.km(e.distanceM), RunText.shortDate(ts)));
-            ((android.widget.ImageView) row.findViewById(R.id.route_item_icon))
-                    .setImageResource(R.drawable.ic_bookmark_filled);
-            row.setOnClickListener(v -> useSaved(e));
+            row.findViewById(R.id.route_pick_use).setOnClickListener(v -> useSaved(e));
+            if (i == 0) {
+                ((ViewGroup.MarginLayoutParams) row.getLayoutParams()).topMargin = 0;
+            }
             list.addView(row);
         }
+        savedCount = count;
+        com.google.android.material.button.MaterialButtonToggleGroup tabs =
+                root.findViewById(R.id.picker_tabs);
+        renderTab(root, tabs.getCheckedButtonId() == R.id.picker_tab_saved);
+    }
+
+    /** Ref2: tab Saran rute atau Rute tersimpan, satu daftar tampil sekaligus. */
+    private void renderTab(View root, boolean saved) {
+        root.findViewById(R.id.picker_suggest_list).setVisibility(saved ? View.GONE : View.VISIBLE);
+        root.findViewById(R.id.picker_saved_list).setVisibility(
+                saved && savedCount > 0 ? View.VISIBLE : View.GONE);
+        root.findViewById(R.id.picker_saved_empty).setVisibility(
+                saved && savedCount == 0 ? View.VISIBLE : View.GONE);
     }
 
     private void useSaved(RouteEntity e) {

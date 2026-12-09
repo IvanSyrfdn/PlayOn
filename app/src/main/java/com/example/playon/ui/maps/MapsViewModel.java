@@ -38,6 +38,14 @@ public class MapsViewModel extends AndroidViewModel {
         return locationRepo.hasPermission();
     }
 
+    public boolean isLocationEnabled() {
+        return locationRepo.isLocationEnabled();
+    }
+
+    public LiveData<Boolean> locationEnabled() {
+        return locationRepo.locationEnabled();
+    }
+
     public void onLocationPermissionGranted() {
         locationRepo.restart();
     }

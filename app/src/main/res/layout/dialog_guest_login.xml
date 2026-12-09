@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ref2 layar 04: popup saat tamu membuka Record, Search, History, atau Saved. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space_xl"
+    android:paddingTop="@dimen/space_xl"
+    android:paddingEnd="@dimen/space_xl"
+    android:paddingBottom="@dimen/space_md">
+
+    <FrameLayout
+        android:layout_width="@dimen/icon_tile"
+        android:layout_height="@dimen/icon_tile"
+        android:background="@drawable/bg_circle_brand_soft">
+
+        <ImageView
+            android:layout_width="@dimen/icon_md"
+            android:layout_height="@dimen/icon_md"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_lock"
+            app:tint="@color/brand" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/guest_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_lg"
+        android:gravity="center"
+        android:text="@string/guest_prompt_title"
+        android:textAppearance="@style/TextAppearance.PlayOn.Title" />
+
+    <TextView
+        android:id="@+id/guest_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_sm"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.PlayOn.Body"
+        android:textColor="@color/ink_secondary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/guest_sign_in"
+        style="@style/Widget.PlayOn.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xl"
+        android:text="@string/guest_prompt_action" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/guest_later"
+        style="@style/Widget.PlayOn.Button.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xs"
+        android:text="@string/guest_prompt_later" />
+</LinearLayout>

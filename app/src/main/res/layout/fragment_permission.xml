@@ -9,12 +9,28 @@
     android:orientation="vertical"
     android:padding="@dimen/screen_padding">
 
-    <TextView
-        android:id="@+id/perm_step"
-        android:layout_width="wrap_content"
+    <!-- Penanda langkah: satu batang per izin, diisi dari PermissionFragment -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_lg"
-        android:textAppearance="@style/TextAppearance.PlayOn.Caption" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/perm_progress"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/step_bar_height"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/perm_step"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_md"
+            android:textAppearance="@style/TextAppearance.PlayOn.Caption" />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"

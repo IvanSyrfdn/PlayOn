@@ -1,6 +1,7 @@
 package com.example.playon.domain;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -52,6 +53,15 @@ public class RouteSuggesterTest {
     public void levelUp_alwaysLongerThanKeepStreak() {
         // Rata-rata kecil: 120% (1,2 km) di bawah minimal jaga streak (1,5 km).
         assertTrue(RouteSuggester.levelUpM(1000) > RouteSuggester.keepStreakM(1000));
+    }
+
+    @Test
+    public void levelUpIsLonger_comparesActualRoutes() {
+        // Kasus ITS: "Naik level" 2,37 km hampir sama dengan "Jaga streak" 2,5 km.
+        assertFalse(RouteSuggester.levelUpIsLonger(2500, 2370));
+        assertFalse(RouteSuggester.levelUpIsLonger(2500, 2700));   // kurang dari 10% lebih jauh
+        assertTrue(RouteSuggester.levelUpIsLonger(2500, 2750));
+        assertTrue(RouteSuggester.levelUpIsLonger(2500, 3600));
     }
 
     @Test

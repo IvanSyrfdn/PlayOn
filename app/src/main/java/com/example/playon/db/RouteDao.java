@@ -25,10 +25,13 @@ public interface RouteDao {
             + " ORDER BY lastUsedTs DESC, createdTs DESC")
     LiveData<List<RouteEntity>> observeSaved(long userId);
 
-    /** Rute RECORDED dengan titik yang persis sama (jejak lari yang sudah pernah dijadikan rute). */
-    @Query("SELECT * FROM routes WHERE userId = :userId AND source = 'RECORDED'"
-            + " AND pointsJson = :pointsJson LIMIT 1")
-    RouteEntity findRecorded(long userId, String pointsJson);
+    /**
+     * Rute dari sumber yang sama dengan titik yang persis sama, supaya rute yang sama (jejak lari,
+     * atau rute saran dari cache) tidak disimpan berkali-kali.
+     */
+    @Query("SELECT * FROM routes WHERE userId = :userId AND source = :source"
+            + " AND pointsJson = :pointsJson ORDER BY saved DESC, id ASC LIMIT 1")
+    RouteEntity findSame(long userId, String source, String pointsJson);
 
     @Query("UPDATE routes SET lastUsedTs = :ts WHERE id = :routeId AND userId = :userId")
     void markUsed(long userId, long routeId, long ts);

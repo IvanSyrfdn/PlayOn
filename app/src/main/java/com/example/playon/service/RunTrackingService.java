@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.location.Location;
 import android.os.Build;
+import android.widget.Toast;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -37,6 +38,7 @@ import com.example.playon.db.RunEntity;
 import com.example.playon.db.TrackPointEntity;
 import com.example.playon.domain.PaceCalculator;
 import com.example.playon.domain.RunFormat;
+import com.example.playon.domain.RunLength;
 import com.example.playon.domain.RunSession;
 import com.example.playon.domain.TrackSmoother;
 import com.example.playon.model.GeoPoint;
@@ -536,7 +538,13 @@ public class RunTrackingService extends Service implements RunSensors.Listener {
         if (session == null) {
             return;
         }
-        session.finish(System.currentTimeMillis());
+        long now = System.currentTimeMillis();
+        session.finish(now);
+        if (!discard && !RunLength.canSave(session.getDistanceM(), session.getDurationMs(now) / 1000)) {
+            // Selesai dari notifikasi untuk lari yang terlalu pendek: tidak disimpan.
+            discard = true;
+            Toast.makeText(this, R.string.record_too_short_toast, Toast.LENGTH_LONG).show();
+        }
         stopTracking();
         if (runId <= 0) {
             // Insert run belum kembali dari database: selesaikan setelah id diketahui.

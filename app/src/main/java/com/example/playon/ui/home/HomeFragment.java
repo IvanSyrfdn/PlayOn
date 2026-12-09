@@ -56,8 +56,8 @@ public class HomeFragment extends Fragment {
     private final Observer<Location> firstFix = new Observer<Location>() {
         @Override
         public void onChanged(Location l) {
-            if (l == null || locationRepo == null) {
-                return;
+            if (l == null || locationRepo == null || !LocationRepository.isFresh(l)) {
+                return;   // Lokasi lama yang tersimpan di HP: tunggu posisi baru.
             }
             // Satu posisi cukup; GPS tidak perlu terus menyala di Beranda.
             locationRepo.location().removeObserver(this);
@@ -83,6 +83,7 @@ public class HomeFragment extends Fragment {
         view.findViewById(R.id.home_guest).setVisibility(loggedIn ? View.GONE : View.VISIBLE);
         view.findViewById(R.id.home_content).setVisibility(loggedIn ? View.VISIBLE : View.GONE);
         view.findViewById(R.id.home_sign_in).setOnClickListener(v -> Navigator.of(this).openLogin());
+        view.findViewById(R.id.home_guest_map).setOnClickListener(v -> Navigator.of(this).selectTab(R.id.tab_maps));
 
         AvatarView avatar = view.findViewById(R.id.home_avatar);
         avatar.setGuest();

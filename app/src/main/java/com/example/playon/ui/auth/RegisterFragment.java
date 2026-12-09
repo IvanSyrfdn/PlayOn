@@ -21,6 +21,7 @@ import com.example.playon.domain.AccountValidator;
 import com.example.playon.ui.Navigator;
 import com.example.playon.ui.common.AvatarView;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -63,7 +64,15 @@ public class RegisterFragment extends Fragment {
         submit = view.findViewById(R.id.register_submit);
         avatar = view.findViewById(R.id.register_avatar);
 
-        view.findViewById(R.id.register_back).setOnClickListener(v -> Navigator.of(this).back());
+        // Ref2: Daftar hanya dibuka dari Masuk, jadi tab Masuk cukup kembali.
+        MaterialButtonToggleGroup tabs = view.findViewById(R.id.auth_tabs);
+        tabs.check(R.id.auth_tab_register);
+        tabs.addOnButtonCheckedListener((group, id, checked) -> {
+            if (checked && id == R.id.auth_tab_sign_in) {
+                group.check(R.id.auth_tab_register);
+                Navigator.of(this).back();
+            }
+        });
         view.findViewById(R.id.register_photo).setOnClickListener(v -> pickPhoto.launch(
                 new PickVisualMediaRequest.Builder()
                         .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)

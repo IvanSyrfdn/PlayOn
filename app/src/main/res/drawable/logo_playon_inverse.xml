@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo PlayOn dari docs/design/logo/PlayOn-Logo.svg (versi putih untuk latar navy). Ruang kosong di tepi SVG dipangkas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="90dp"
+    android:height="40dp"
+    android:viewportWidth="180"
+    android:viewportHeight="80">
+    <group
+        android:translateX="-4"
+        android:translateY="-11">
+        <group android:translateX="0" android:translateY="6">
+            <path
+                android:fillColor="@color/ink_inverse"
+                android:pathData="M10.437 46.392L10.437 36.724L27.466 36.724Q30.176 36.724 31.86 34.911Q33.545 33.098 33.545 30.132L33.545 30.132Q33.545 27.092 31.879 25.28Q30.212 23.467 27.466 23.467L10.437 23.467L10.437 13.799L27.209 13.799Q32.263 13.799 36.017 15.831Q39.771 17.864 41.858 21.526Q43.945 25.188 43.945 30.132L43.945 30.132Q43.945 35.039 41.858 38.701Q39.771 42.363 35.999 44.377Q32.227 46.392 27.209 46.392ZM5.859 67.046L5.859 13.799L15.894 13.799L15.894 67.046ZM60.19 13.799L60.19 54.485Q60.19 55.84 60.977 56.609Q61.764 57.378 63.229 57.378L64.914 57.378L64.914 67.046L59.787 67.046Q55.209 67.046 52.682 64.409Q50.155 61.772 50.155 56.975L50.155 13.799ZM90.753 67.046L90.753 42.949Q90.753 40.313 88.995 38.884Q87.237 37.456 84.015 37.456Q81.891 37.456 79.803 38.134Q77.716 38.811 76.104 40.093L69.879 33.977Q72.149 31.377 75.885 29.93Q79.62 28.484 84.161 28.484Q91.668 28.484 95.77 32.183Q99.871 35.881 99.871 42.62L99.871 67.046ZM80.169 67.595Q74.09 67.595 71.051 64.702Q68.011 61.809 68.011 55.84Q68.011 50.164 71.399 47.362Q74.786 44.561 81.561 44.561L91.082 44.561L91.595 52.214L81.598 52.214Q79.327 52.214 78.192 53.112Q77.057 54.009 77.057 55.84Q77.057 57.708 78.503 58.605Q79.95 59.502 82.806 59.502Q86.798 59.502 88.775 58.586Q90.753 57.671 90.753 55.73L91.522 61.26Q91.302 63.42 89.581 64.83Q87.86 66.24 85.351 66.918Q82.843 67.595 80.169 67.595ZM128.604 29.033L138.052 29.033L121.133 75.945Q119.705 79.863 117.178 81.383Q114.651 82.903 110.183 82.903L107.949 82.903L107.949 73.162L110.183 73.162Q111.758 73.162 112.838 72.466Q113.919 71.77 114.504 70.122ZM118.826 70.159L102.932 29.033L112.38 29.033L125.161 62.065Z" />
+        </group>
+        <group android:translateX="144" android:translateY="34.75">
+            <path
+                android:fillColor="@color/brand"
+                android:pathData="M0 0L7.8 0L7.8 25.25L0 25.25Z" />
+        </group>
+        <group android:translateX="144" android:translateY="13">
+            <path
+                android:strokeColor="@color/brand"
+                android:strokeWidth="7.8"
+                android:pathData="M3.9 18.85C3.9 10.593 10.593 3.9 18.85 3.9L18.85 3.9C27.107 3.9 33.8 10.593 33.8 18.85L33.8 24.65C33.8 32.907 27.107 39.6 18.85 39.6L18.85 39.6C10.593 39.6 3.9 32.907 3.9 24.65Z" />
+        </group>
+        <group android:translateX="145.95" android:translateY="14.95">
+            <path
+                android:strokeColor="@color/ink"
+                android:strokeWidth="1.05"
+                android:pathData="M0.525 16.9C0.525 7.856 7.856 0.525 16.9 0.525L16.9 0.525C25.944 0.525 33.275 7.856 33.275 16.9L33.275 22.7C33.275 31.744 25.944 39.075 16.9 39.075L16.9 39.075C7.856 39.075 0.525 31.744 0.525 22.7Z" />
+        </group>
+        <group android:translateX="148.8" android:translateY="17.8">
+            <path
+                android:strokeColor="@color/ink"
+                android:strokeWidth="1.05"
+                android:pathData="M0.525 14.05C0.525 6.58 6.58 0.525 14.05 0.525L14.05 0.525C21.52 0.525 27.575 6.58 27.575 14.05L27.575 19.85C27.575 27.32 21.52 33.375 14.05 33.375L14.05 33.375C6.58 33.375 0.525 27.32 0.525 19.85Z" />
+        </group>
+        <group android:translateX="145.95" android:translateY="34.75">
+            <path
+                android:fillColor="@color/ink"
+                android:pathData="M0 0L1.05 0L1.05 25.25L0 25.25Z" />
+        </group>
+        <group android:translateX="148.8" android:translateY="47">
+            <path
+                android:fillColor="@color/ink"
+                android:pathData="M0 0L1.05 0L1.05 13L0 13Z" />
+        </group>
+        <group android:translateX="153.7" android:translateY="22.7">
+            <path
+                android:strokeColor="@color/ink_inverse"
+                android:strokeWidth="2.6"
+                android:pathData="M1.3 9.15C1.3 4.815 4.815 1.3 9.15 1.3L9.15 1.3C13.485 1.3 17 4.815 17 9.15L17 14.95C17 19.285 13.485 22.8 9.15 22.8L9.15 22.8C4.815 22.8 1.3 19.285 1.3 14.95Z" />
+        </group>
+        <group android:translateX="160.5" android:translateY="13.7">
+            <path
+                android:fillColor="@color/ink_inverse"
+                android:pathData="M0 0L6.4 3.2L0 6.4L0 0Z" />
+        </group>
+        <group android:translateX="144" android:translateY="62.6">
+            <path
+                android:fillColor="@color/ink_inverse"
+                android:pathData="M0 0L7.799 0L7.799 3.48C10.398 0.87 14.153 0 18.197 0C25.995 0 31.05 4.35 31.05 10.73L31.05 24.65L23.54 24.65L23.54 11.6C23.54 7.975 20.941 6.09 17.041 6.09C12.131 6.09 7.799 8.41 7.799 11.89L7.799 24.65L0 24.65L0 0Z" />
+        </group>
+        <group android:translateX="144" android:translateY="62.6">
+            <path
+                android:pathData="M0 0L7.8 0L7.8 16L0 16Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:endX="3.9"
+                        android:endY="16"
+                        android:startX="3.9"
+                        android:startY="0"
+                        android:type="linear">
+                        <item android:color="@color/brand" android:offset="0" />
+                        <item android:color="@color/ink_inverse" android:offset="0.88" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+        </group>
+        <group android:translateX="143.1" android:translateY="60">
+            <path
+                android:fillColor="@color/ink"
+                android:pathData="M0.8 0L8.8 0C9.242 0 9.6 0.358 9.6 0.8L9.6 0.8L9.6 1.8C9.6 2.242 9.242 2.6 8.8 2.6L8.8 2.6L0.8 2.6C0.358 2.6 0 2.242 0 1.8L0 1.8L0 0.8C0 0.358 0.358 0 0.8 0L0.8 0Z" />
+        </group>
+    </group>
+</vector>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Satu lari di Activities: judul, tanggal, lalu jarak, waktu, pace. -->
+<!-- Satu lari di Activities: bentuk jejak, judul, tanggal, lalu jarak, waktu, pace. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,74 +8,87 @@
     android:layout_marginTop="@dimen/space_sm"
     android:background="@drawable/bg_card"
     android:foreground="?attr/selectableItemBackground"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
+    android:orientation="vertical"
     android:paddingStart="@dimen/space_lg"
     android:paddingTop="@dimen/space_md"
     android:paddingEnd="@dimen/space_sm"
     android:paddingBottom="@dimen/space_md">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.example.playon.ui.common.RouteThumbView
+            android:id="@+id/activity_thumb"
+            android:layout_width="@dimen/route_thumb_size"
+            android:layout_height="@dimen/route_thumb_size"
+            android:importantForAccessibility="no" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_marginStart="@dimen/space_md"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/activity_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Subtitle"
+                    tools:text="Lari Pagi" />
+
+                <TextView
+                    android:id="@+id/activity_route_tag"
+                    style="@style/Widget.PlayOn.Tag"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:text="@string/activities_tag_route"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/activity_title"
+                android:id="@+id/activity_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.PlayOn.Subtitle"
-                tools:text="Lari Pagi" />
-
-            <TextView
-                android:id="@+id/activity_route_tag"
-                style="@style/Widget.PlayOn.Tag"
-                android:layout_marginStart="@dimen/space_sm"
-                android:text="@string/activities_tag_route"
-                android:visibility="gone"
-                tools:visibility="visible" />
+                android:layout_marginTop="@dimen/space_xxs"
+                android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                android:textColor="@color/ink_secondary"
+                tools:text="Rab, 9 Des · 06:12" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/activity_date"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xxs"
-            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
-            android:textColor="@color/ink_secondary"
-            tools:text="Rab, 9 Des · 06:12" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_md"
-            android:orientation="horizontal">
-
-            <include
-                android:id="@+id/activity_distance"
-                layout="@layout/view_stat_inline" />
-
-            <include
-                android:id="@+id/activity_time"
-                layout="@layout/view_stat_inline" />
-
-            <include
-                android:id="@+id/activity_pace"
-                layout="@layout/view_stat_inline" />
-        </LinearLayout>
+        <ImageView
+            android:layout_width="@dimen/icon_md"
+            android:layout_height="@dimen/icon_md"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/ink_tertiary" />
     </LinearLayout>
 
-    <ImageView
-        android:layout_width="@dimen/icon_md"
-        android:layout_height="@dimen/icon_md"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_chevron_right"
-        app:tint="@color/ink_tertiary" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_md"
+        android:orientation="horizontal">
+
+        <include
+            android:id="@+id/activity_distance"
+            layout="@layout/view_stat_inline" />
+
+        <include
+            android:id="@+id/activity_time"
+            layout="@layout/view_stat_inline" />
+
+        <include
+            android:id="@+id/activity_pace"
+            layout="@layout/view_stat_inline" />
+    </LinearLayout>
 </LinearLayout>

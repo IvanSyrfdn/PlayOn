@@ -56,6 +56,17 @@ public final class RouteSuggester {
         return level <= streak ? clampRound(streak + 500) : level;
     }
 
+    /** Rute "Naik level" minimal sepanjang ini dibanding rute "Jaga streak". */
+    public static final double LEVEL_UP_MIN_RATIO = 1.1;
+
+    /**
+     * True kalau rute "Naik level" memang lebih jauh dari rute "Jaga streak". Panjang rute ORS bisa
+     * meleset dari target, jadi yang dibandingkan panjang rute aslinya.
+     */
+    public static boolean levelUpIsLonger(double keepStreakRouteM, double levelUpRouteM) {
+        return levelUpRouteM >= keepStreakRouteM * LEVEL_UP_MIN_RATIO;
+    }
+
     /** Estimasi waktu (detik) untuk jarak dengan pace tertentu. */
     public static int estimateTimeS(double distM, double paceSecPerKm) {
         double pace = paceSecPerKm > 0 && !Double.isNaN(paceSecPerKm) ? paceSecPerKm

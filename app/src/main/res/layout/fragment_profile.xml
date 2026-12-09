@@ -12,61 +12,173 @@
         android:orientation="vertical"
         android:padding="@dimen/screen_padding">
 
-        <!-- Kepala profil -->
-        <LinearLayout
+        <!-- Kepala profil: kartu navy seperti "Minggu ini" di Beranda, dengan total sepanjang waktu -->
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_lg"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_marginTop="@dimen/space_sm"
+            android:background="@drawable/bg_card_navy">
 
-            <FrameLayout
-                android:id="@+id/profile_photo"
-                android:layout_width="@dimen/avatar_lg"
-                android:layout_height="@dimen/avatar_lg"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/profile_change_photo">
-
-                <com.example.playon.ui.common.AvatarView
-                    android:id="@+id/profile_avatar"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no" />
-
-                <ImageView
-                    android:layout_width="@dimen/avatar_sm"
-                    android:layout_height="@dimen/avatar_sm"
-                    android:layout_gravity="bottom|end"
-                    android:background="@drawable/bg_circle_brand_soft"
-                    android:importantForAccessibility="no"
-                    android:padding="@dimen/space_sm"
-                    android:src="@drawable/ic_camera"
-                    app:tint="@color/brand" />
-            </FrameLayout>
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|top"
+                android:importantForAccessibility="no"
+                android:src="@drawable/deco_track"
+                android:translationX="@dimen/space_xxxl" />
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/space_lg"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:padding="@dimen/space_xl">
 
-                <TextView
-                    android:id="@+id/profile_name"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="2"
-                    android:textAppearance="@style/TextAppearance.PlayOn.Title" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/profile_username"
-                    android:layout_width="wrap_content"
+                    <FrameLayout
+                        android:id="@+id/profile_photo"
+                        android:layout_width="@dimen/avatar_md"
+                        android:layout_height="@dimen/avatar_md"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/profile_change_photo">
+
+                        <com.example.playon.ui.common.AvatarView
+                            android:id="@+id/profile_avatar"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no" />
+
+                        <ImageView
+                            android:layout_width="@dimen/profile_camera_badge"
+                            android:layout_height="@dimen/profile_camera_badge"
+                            android:layout_gravity="bottom|end"
+                            android:background="@drawable/bg_dot_brand"
+                            android:importantForAccessibility="no"
+                            android:padding="@dimen/space_xs"
+                            android:src="@drawable/ic_camera"
+                            app:tint="@color/on_brand" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_lg"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/profile_name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="2"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Title"
+                            android:textColor="@color/ink_inverse" />
+
+                        <TextView
+                            android:id="@+id/profile_username"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xxs"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                            android:textColor="@color/on_navy_secondary" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/stroke_thin"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:layout_marginBottom="@dimen/space_lg"
+                    android:background="@color/navy_inset_outline" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_xxs"
-                    android:textAppearance="@style/TextAppearance.PlayOn.Body" />
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/profile_total_runs"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Number"
+                            android:textColor="@color/ink_inverse"
+                            android:textSize="@dimen/text_stat"
+                            tools:text="16" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:text="@string/profile_total_runs"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                            android:textColor="@color/on_navy_secondary" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/profile_total_km"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Number"
+                            android:textColor="@color/ink_inverse"
+                            android:textSize="@dimen/text_stat"
+                            tools:text="16" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:text="@string/profile_total_km"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                            android:textColor="@color/on_navy_secondary" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/profile_total_streak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Number"
+                            android:textColor="@color/ink_inverse"
+                            android:textSize="@dimen/text_stat"
+                            tools:text="16" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:text="@string/profile_total_streak"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                            android:textColor="@color/on_navy_secondary" />
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
+        </FrameLayout>
 
         <!-- Statistik minggu ini -->
         <TextView

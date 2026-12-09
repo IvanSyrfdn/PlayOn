@@ -26,6 +26,7 @@ import org.maplibre.android.maps.MapLibreMap;
 import org.maplibre.android.maps.MapView;
 import org.maplibre.android.maps.Style;
 import org.maplibre.android.maps.UiSettings;
+import org.maplibre.android.style.layers.FillExtrusionLayer;
 import org.maplibre.android.style.layers.Layer;
 import org.maplibre.android.style.layers.LineLayer;
 import org.maplibre.android.style.layers.Property;
@@ -205,9 +206,21 @@ public class MapController {
         }
     }
 
+    /**
+     * Layer label pertama yang ada di atas semua bangunan 3D. Kalau rute disisipkan di bawah
+     * label yang lebih awal, bangunan 3D (fill-extrusion) di style Liberty menutupi garisnya.
+     */
     @Nullable
     private static String firstSymbolLayerId(Style s) {
-        for (Layer layer : s.getLayers()) {
+        java.util.List<Layer> layers = s.getLayers();
+        int start = 0;
+        for (int i = 0; i < layers.size(); i++) {
+            if (layers.get(i) instanceof FillExtrusionLayer) {
+                start = i + 1;
+            }
+        }
+        for (int i = start; i < layers.size(); i++) {
+            Layer layer = layers.get(i);
             if (layer instanceof SymbolLayer || layer.getId().startsWith("mapbox-location")) {
                 return layer.getId();
             }

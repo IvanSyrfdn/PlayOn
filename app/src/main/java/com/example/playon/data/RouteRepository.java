@@ -71,8 +71,9 @@ public class RouteRepository {
 
     /**
      * Minta rute loop dari ORS yang mulai dan selesai di {@code start}. Kalau panjangnya meleset
-     * lebih dari 15% dari target, diminta ulang dengan panjang terkoreksi, maksimal 3 kali, lalu
-     * dipakai yang paling dekat (Task 17). Callback dipanggil sekali, di main thread.
+     * lebih dari 15% dari target, diminta ulang dengan panjang terkoreksi, maksimal 3 kali; kalau
+     * masih meleset, dicoba sekali lagi dengan seed lain. Yang paling dekat yang dipakai (lihat
+     * {@link RouteLengthCorrector}). Callback dipanggil sekali, di main thread.
      *
      * @return permintaan yang bisa dibatalkan
      */
@@ -86,6 +87,7 @@ public class RouteRepository {
         }
         RouteLengthCorrector corrector = new RouteLengthCorrector(lengthM);
         List<Route> attempts = new ArrayList<>();
+        int[] currentSeed = {seed};
         requestOnce(key.trim(), start, corrector.requestM(), seed, request, result -> {
             if (!result.isOk()) {
                 // Kegagalan setelah ada hasil: pakai rute terbaik yang sudah ada.
@@ -95,10 +97,13 @@ public class RouteRepository {
             }
             attempts.add(result.route);
             Log.d(TAG, "ORS percobaan " + attempts.size() + ": target " + Math.round(lengthM)
-                    + " m, minta " + Math.round(corrector.requestM()) + " m, dapat "
-                    + Math.round(result.route.distanceM) + " m");
+                    + " m, minta " + Math.round(corrector.requestM()) + " m, seed "
+                    + currentSeed[0] + ", dapat " + Math.round(result.route.distanceM) + " m");
             if (corrector.onResult(result.route.distanceM)) {
-                requestOnce(key.trim(), start, corrector.requestM(), seed, request, null);
+                if (corrector.changeSeed()) {
+                    currentSeed[0] = nextSeed(currentSeed[0]);
+                }
+                requestOnce(key.trim(), start, corrector.requestM(), currentSeed[0], request, null);
             } else {
                 callback.onResult(RouteResult.ok(attempts.get(corrector.bestAttempt())));
             }
@@ -244,21 +249,36 @@ public class RouteRepository {
 
     // ------------------------------------------------------------------ database
 
-    /** Simpan rute (belum masuk "Saved") milik user saat ini. Callback menerima id rute. */
+    /**
+     * Simpan rute (belum masuk "Saved") milik user saat ini. Kalau rute dengan sumber dan titik
+     * yang sama sudah ada, id-nya yang dipakai, supaya rute saran dari cache yang dipakai berulang
+     * tetap satu baris dan terhitung sebagai "Rute favorit". Callback menerima id rute.
+     */
     public void insert(Route route, String source, Callback<Long> callback) {
+        long userId = session.getUserId();
+        AppExecutors.dbThenMain(() -> {
+            long id = findOrInsert(userId, route, source);
+            route.id = id;
+            return id;
+        }, callback);
+    }
+
+    /** Dipanggil di thread database. */
+    private long findOrInsert(long userId, Route route, String source) {
+        String json = RouteJson.toJson(route.points);
+        RouteEntity found = routeDao.findSame(userId, source, json);
+        if (found != null) {
+            return found.id;
+        }
         RouteEntity e = new RouteEntity();
-        e.userId = session.getUserId();
+        e.userId = userId;
         e.name = route.name;
-        e.pointsJson = RouteJson.toJson(route.points);
+        e.pointsJson = json;
         e.distanceM = route.distanceM;
         e.source = source;
         e.saved = false;
         e.createdTs = System.currentTimeMillis();
-        AppExecutors.dbThenMain(() -> {
-            long id = routeDao.insert(e);
-            route.id = id;
-            return id;
-        }, callback);
+        return routeDao.insert(e);
     }
 
     public void getRoute(long routeId, Callback<Route> callback) {
@@ -291,7 +311,7 @@ public class RouteRepository {
         long userId = session.getUserId();
         String json = RouteJson.toJson(track.points);
         AppExecutors.dbThenMain(() -> {
-            RouteEntity found = routeDao.findRecorded(userId, json);
+            RouteEntity found = routeDao.findSame(userId, RouteEntity.SOURCE_RECORDED, json);
             if (found != null) {
                 Route r = toRoute(found);
                 if (r.name == null) {
@@ -325,13 +345,7 @@ public class RouteRepository {
                 return route;
             }
             if (route.id == 0) {
-                RouteEntity e = new RouteEntity();
-                e.userId = userId;
-                e.pointsJson = RouteJson.toJson(route.points);
-                e.distanceM = route.distanceM;
-                e.source = source;
-                e.createdTs = System.currentTimeMillis();
-                route.id = routeDao.insert(e);
+                route.id = findOrInsert(userId, route, source);
             }
             routeDao.setSaved(userId, route.id, true, name);
             route.name = name;

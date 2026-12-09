@@ -231,12 +231,17 @@ public class MainActivity extends AppCompatActivity implements Navigator {
 
     @Override
     public void requireLogin(@StringRes int messageRes) {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.guest_prompt_title)
-                .setMessage(messageRes)
-                .setPositiveButton(R.string.action_sign_in, (d, w) -> openLogin())
-                .setNegativeButton(R.string.action_later, null)
-                .show();
+        android.view.View content = getLayoutInflater().inflate(R.layout.dialog_guest_login, null);
+        ((android.widget.TextView) content.findViewById(R.id.guest_message)).setText(messageRes);
+        androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+                .setView(content)
+                .create();
+        content.findViewById(R.id.guest_sign_in).setOnClickListener(v -> {
+            dialog.dismiss();
+            openLogin();
+        });
+        content.findViewById(R.id.guest_later).setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
     }
 
     // ------------------------------------------------------------------ tab

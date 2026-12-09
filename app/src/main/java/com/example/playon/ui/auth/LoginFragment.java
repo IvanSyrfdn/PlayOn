@@ -17,6 +17,7 @@ import com.example.playon.R;
 import com.example.playon.data.AuthResult;
 import com.example.playon.ui.Navigator;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -64,11 +65,19 @@ public class LoginFragment extends Fragment {
         View back = view.findViewById(R.id.login_back);
         View guest = view.findViewById(R.id.login_guest);
         back.setVisibility(isRoot() ? View.GONE : View.VISIBLE);
-        guest.setVisibility(isRoot() ? View.VISIBLE : View.GONE);
+        view.findViewById(R.id.login_guest_group)
+                .setVisibility(isRoot() ? View.VISIBLE : View.GONE);
         back.setOnClickListener(v -> Navigator.of(this).back());
         guest.setOnClickListener(v -> Navigator.of(this).continueAsGuest());
-        view.findViewById(R.id.login_to_register).setOnClickListener(
-                v -> Navigator.of(this).push(new RegisterFragment()));
+        // Ref2: tab Daftar membuka layar Daftar; tab Masuk tetap terpilih di layar ini.
+        MaterialButtonToggleGroup tabs = view.findViewById(R.id.auth_tabs);
+        tabs.check(R.id.auth_tab_sign_in);
+        tabs.addOnButtonCheckedListener((group, id, checked) -> {
+            if (checked && id == R.id.auth_tab_register) {
+                group.check(R.id.auth_tab_sign_in);
+                Navigator.of(this).push(new RegisterFragment());
+            }
+        });
 
         clearErrorOnType(username, usernameLayout);
         clearErrorOnType(password, passwordLayout);

@@ -32,6 +32,7 @@ public final class RunSessionStore {
     private final MutableLiveData<RunPlan> plan = new MutableLiveData<>();
     private final MutableLiveData<Event<Long>> finished = new MutableLiveData<>();
     private final MutableLiveData<Event<Integer>> errors = new MutableLiveData<>();
+    private final MutableLiveData<String> coachLine = new MutableLiveData<>(null);
 
     private RunSessionStore() {
     }
@@ -81,6 +82,16 @@ public final class RunSessionStore {
         return errors;
     }
 
+    /** Ringkasan coach terakhir (split per km) untuk kartu "COACH" di Record; null kalau belum ada. */
+    public LiveData<String> coachLine() {
+        return coachLine;
+    }
+
+    @MainThread
+    public void setCoachLine(@Nullable String line) {
+        coachLine.setValue(line);
+    }
+
     // ------------------------------------------------------------------ ditulis
 
     /** Pilih rute dan target sebelum Start. Null untuk lari bebas. Diabaikan selama lari. */
@@ -124,5 +135,6 @@ public final class RunSessionStore {
         snapshot.setValue(null);
         track.setValue(Collections.emptyList());
         plan.setValue(null);
+        coachLine.setValue(null);
     }
 }

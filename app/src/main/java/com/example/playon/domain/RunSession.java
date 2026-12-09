@@ -407,6 +407,7 @@ public final class RunSession {
         s.elevGainM = getElevationGainM();
         s.paused = state == State.PAUSED;
         s.autoPaused = isAutoPaused();
+        s.segment = segment;
         s.offRoute = false;   // diisi RunTrackingService dari RunCoach
         s.gpsReady = isGpsReady(nowMs);
         s.hasLocation = hasLocation;

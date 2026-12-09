@@ -139,6 +139,7 @@ public class PermissionFragment extends Fragment {
 
     private void render() {
         stepText.setText(getString(R.string.perm_step, index + 1, steps.length));
+        renderProgress();
         switch (steps[index]) {
             case STEP_LOCATION:
                 show(R.drawable.ic_location, R.string.perm_location_title, R.string.perm_location_body);
@@ -205,5 +206,29 @@ public class PermissionFragment extends Fragment {
     private void finish() {
         new AppPrefs(requireContext()).setConsentGiven(true);
         Navigator.of(this).onConsentFinished();
+    }
+
+    /** Batang langkah: yang sudah dan sedang dijalani magenta, sisanya abu. */
+    private void renderProgress() {
+        View root = getView();
+        if (root == null) {
+            return;
+        }
+        android.widget.LinearLayout bar = root.findViewById(R.id.perm_progress);
+        bar.removeAllViews();
+        int gap = getResources().getDimensionPixelSize(R.dimen.space_xs);
+        for (int i = 0; i < steps.length; i++) {
+            View seg = new View(requireContext());
+            android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            if (i > 0) {
+                lp.setMarginStart(gap);
+            }
+            seg.setBackgroundResource(R.drawable.bg_step_bar);
+            seg.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    androidx.core.content.ContextCompat.getColor(requireContext(),
+                            i <= index ? R.color.brand : R.color.outline)));
+            bar.addView(seg, lp);
+        }
     }
 }

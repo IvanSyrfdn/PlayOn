@@ -133,4 +133,33 @@ public class AppDatabaseTest {
         db.getOpenHelper().getWritableDatabase().execSQL("DELETE FROM routes WHERE id = " + routeId);
         assertNull(db.runs().findById(u, runId).routeId);
     }
+
+    @Test
+    public void ruteSaranYangSama_terhitungSatuFavorit() {
+        long u = user("a");
+        long b = user("b");
+        String json = "[[-7.28,112.79],[-7.281,112.791]]";
+        RouteEntity route = new RouteEntity();
+        route.userId = u;
+        route.pointsJson = json;
+        route.source = RouteEntity.SOURCE_GENERATED;
+        long routeId = db.routes().insert(route);
+
+        // Rute yang sama dari cache saran ditemukan lagi, bukan dibuat baris baru.
+        assertEquals(routeId, db.routes().findSame(u, RouteEntity.SOURCE_GENERATED, json).id);
+        assertNull(db.routes().findSame(u, RouteEntity.SOURCE_RECORDED, json));
+        assertNull(db.routes().findSame(b, RouteEntity.SOURCE_GENERATED, json));
+
+        for (int i = 0; i < 3; i++) {
+            RunEntity r = new RunEntity();
+            r.userId = u;
+            r.routeId = routeId;
+            r.status = RunEntity.STATUS_FINISHED;
+            r.startTs = i;
+            db.runs().insert(r);
+        }
+        RouteUse use = db.runs().favoriteRoute(u);
+        assertEquals(routeId, use.routeId);
+        assertEquals(3, use.uses);
+    }
 }

@@ -229,6 +229,10 @@ Jarak wajib diisi. Target waktu opsional: `timeS = 0` berarti tanpa target waktu
 | Pace lebih cepat dari 3:30 per km | Diterima, dengan peringatan "setara atlet elite" |
 | Pace lebih lambat dari 15:00 per km | Ditolak |
 
+### Lari minimal disimpan
+
+Lari disimpan hanya kalau ≥ 250 m **dan** ≥ 5 menit. Di bawah itu pengguna hanya bisa melanjutkan atau membuang lari. Lari yang tersimpan tapi belum memenuhi syarat hari lari streak diberi catatan di Summary.
+
 ### Streak (P1)
 
 Streak dibuat ramah rest day: orang tidak harus lari setiap hari, cukup tidak absen terlalu lama.

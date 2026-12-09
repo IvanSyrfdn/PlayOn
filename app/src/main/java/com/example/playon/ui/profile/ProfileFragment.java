@@ -91,6 +91,7 @@ public class ProfileFragment extends Fragment {
             count.setText(n == 0 ? getString(R.string.profile_activities_none)
                     : getResources().getQuantityString(R.plurals.profile_activities_count, n, n));
             allRuns = runs;
+            renderTotals();
             renderMonth();
         });
 
@@ -107,6 +108,23 @@ public class ProfileFragment extends Fragment {
     private static void bindLegend(View item, int dotRes, int labelRes) {
         item.findViewById(R.id.legend_dot).setBackgroundResource(dotRes);
         ((TextView) item.findViewById(R.id.legend_label)).setText(labelRes);
+    }
+
+    /** Total sepanjang waktu di kartu kepala profil. */
+    private void renderTotals() {
+        View root = getView();
+        if (root == null) {
+            return;
+        }
+        double meters = 0;
+        if (allRuns != null) {
+            for (RunEntity r : allRuns) {
+                meters += r.actualDistM;
+            }
+        }
+        ((TextView) root.findViewById(R.id.profile_total_runs)).setText(
+                String.valueOf(allRuns == null ? 0 : allRuns.size()));
+        ((TextView) root.findViewById(R.id.profile_total_km)).setText(ChartData.totalKm(meters));
     }
 
     /** Grafik jarak per hari bulan berjalan; label setiap 7 hari mulai tanggal 1. */
@@ -133,7 +151,7 @@ public class ProfileFragment extends Fragment {
                 R.string.profile_month_summary, ChartData.totalKm(stats.totalDistanceM),
                 RunFormat.duration(stats.totalDurationS)));
         LineChartView chart = root.findViewById(R.id.profile_month_chart);
-        chart.setSparseDots(true);
+        chart.setBars(true);
         chart.setData(stats.distancePerDayM, labels, today,
                 ChartData.highlight(stats.distancePerDayM, today), ChartData.MIN_SCALE_M,
                 ChartData::chipKm);
@@ -144,6 +162,7 @@ public class ProfileFragment extends Fragment {
         if (s == null || root == null) {
             return;
         }
+        ((TextView) root.findViewById(R.id.profile_total_streak)).setText(String.valueOf(s.count));
         ((TextView) root.findViewById(R.id.profile_streak_summary)).setText(
                 getString(R.string.streak_summary, s.count, s.quotaLeft()));
         ((StreakCalendarView) root.findViewById(R.id.profile_calendar))

@@ -14,21 +14,21 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="@dimen/space_xs"
+        android:paddingStart="@dimen/screen_padding"
         android:paddingTop="@dimen/space_sm"
         android:paddingEnd="@dimen/screen_padding"
         android:paddingBottom="@dimen/space_sm">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/settings_back"
-            style="@style/Widget.PlayOn.IconButton"
+            style="@style/Widget.PlayOn.BackButton"
             android:contentDescription="@string/action_back"
-            app:icon="@drawable/ic_back" />
+            app:icon="@drawable/ic_chevron_left" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/space_xs"
+            android:layout_marginStart="@dimen/space_md"
             android:text="@string/settings_title"
             android:textAppearance="@style/TextAppearance.PlayOn.Title" />
     </LinearLayout>

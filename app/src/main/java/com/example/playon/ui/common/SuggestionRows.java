@@ -2,12 +2,14 @@ package com.example.playon.ui.common;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.content.ContextCompat;
 
 import com.example.playon.R;
@@ -39,26 +41,22 @@ public final class SuggestionRows {
             return;
         }
         LayoutInflater inflater = LayoutInflater.from(list.getContext());
+        int gap = list.getResources().getDimensionPixelSize(R.dimen.space_md);
         for (int i = 0; i < items.size(); i++) {
             RouteSuggestion s = items.get(i);
-            if (i > 0) {
-                View divider = new View(list.getContext());
-                divider.setBackgroundColor(ContextCompat.getColor(list.getContext(), R.color.outline));
-                ViewGroup.MarginLayoutParams lp = new ViewGroup.MarginLayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        list.getResources().getDimensionPixelSize(R.dimen.stroke_thin));
-                lp.setMarginStart(list.getResources().getDimensionPixelSize(R.dimen.space_lg));
-                list.addView(divider, lp);
-            }
             View row = inflater.inflate(R.layout.item_suggestion, list, false);
             bind(row, s, pickButton, onPick);
-            list.addView(row);
+            // Ref2: satu kartu per saran, berjarak.
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) row.getLayoutParams();
+            lp.topMargin = i == 0 ? 0 : gap;
+            list.addView(row, lp);
         }
     }
 
     private static void bind(View row, RouteSuggestion s, boolean pickButton, OnPick onPick) {
         Context c = row.getContext();
         int tag;
+        int tagIcon = 0;
         int tagText;
         int tagBg;
         int line;
@@ -76,6 +74,7 @@ public final class SuggestionRows {
                 break;
             case KEEP_STREAK:
                 tag = R.string.suggest_tag_streak;
+                tagIcon = R.drawable.ic_flame;
                 tagText = R.color.streak_fire;
                 tagBg = R.color.streak_soft;
                 line = R.color.streak_fire;
@@ -84,6 +83,7 @@ public final class SuggestionRows {
                 break;
             default:
                 tag = R.string.suggest_tag_level;
+                tagIcon = R.drawable.ic_bolt;
                 tagText = R.color.ink_inverse;
                 tagBg = R.color.ink;
                 line = R.color.ink;
@@ -95,6 +95,16 @@ public final class SuggestionRows {
         tagView.setText(tag);
         tagView.setTextColor(ContextCompat.getColor(c, tagText));
         tagView.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(c, tagBg)));
+        Drawable icon = tagIcon == 0 ? null : AppCompatResources.getDrawable(c, tagIcon);
+        if (icon != null) {
+            icon = icon.mutate();
+            int size = c.getResources().getDimensionPixelSize(R.dimen.tag_icon);
+            icon.setBounds(0, 0, size, size);
+            icon.setTint(ContextCompat.getColor(c, tagText));
+            tagView.setCompoundDrawablePadding(
+                    c.getResources().getDimensionPixelSize(R.dimen.space_xs));
+        }
+        tagView.setCompoundDrawablesRelative(icon, null, null, null);
 
         RouteThumbView thumb = row.findViewById(R.id.suggest_thumb);
         thumb.setColor(ContextCompat.getColor(c, line));
@@ -115,7 +125,7 @@ public final class SuggestionRows {
         pick.setOnClickListener(v -> onPick.onPick(s));
         if (pickButton) {
             row.setClickable(false);
-            row.setBackground(null);
+            row.setForeground(null);
         } else {
             row.setOnClickListener(v -> onPick.onPick(s));
         }

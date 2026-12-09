@@ -20,6 +20,7 @@ import com.example.playon.data.AppPrefs;
 import com.example.playon.db.RunEntity;
 import com.example.playon.domain.PaceCalculator;
 import com.example.playon.domain.RunFormat;
+import com.example.playon.domain.RunLength;
 import com.example.playon.model.GeoPoint;
 import com.example.playon.model.Split;
 import com.example.playon.ui.Navigator;
@@ -233,6 +234,9 @@ public class SummaryFragment extends Fragment {
             StatView.setValueSize(target, small);
         }
 
+        root.findViewById(R.id.summary_streak_note).setVisibility(
+                RunLength.countsForStreak(run.actualDistM, run.durationS) ? View.GONE : View.VISIBLE);
+
         renderSplits(root, d.splits);
     }
 
@@ -321,8 +325,8 @@ public class SummaryFragment extends Fragment {
         }
         boolean saved = d.savable.saved;
         save.setIconResource(saved ? R.drawable.ic_bookmark_filled : R.drawable.ic_bookmark);
-        save.setIconTint(ContextCompat.getColorStateList(requireContext(),
-                saved ? R.color.brand : R.color.ink_secondary));
+        save.setText(saved ? R.string.summary_route_saved : R.string.summary_save_route);
+        // Ketuk lagi untuk menghapus dari Saved, jadi labelnya tetap menjelaskan aksi itu.
         CharSequence label = getString(saved ? R.string.summary_unsave_route
                 : R.string.summary_save_route);
         save.setContentDescription(label);

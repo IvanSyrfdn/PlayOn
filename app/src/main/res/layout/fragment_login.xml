@@ -16,16 +16,16 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/login_back"
-            style="@style/Widget.PlayOn.IconButton"
+            style="@style/Widget.PlayOn.BackButton"
             android:contentDescription="@string/action_back"
             android:visibility="gone"
-            app:icon="@drawable/ic_back" />
+            app:icon="@drawable/ic_chevron_left" />
 
         <include
             layout="@layout/view_logo"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xxxl" />
+            android:layout_height="@dimen/logo_height"
+            android:layout_marginTop="@dimen/space_xl" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -41,13 +41,19 @@
             android:text="@string/login_subtitle"
             android:textAppearance="@style/TextAppearance.PlayOn.Body" />
 
+        <include layout="@layout/view_auth_tabs" />
+
+        <TextView
+            style="@style/Widget.PlayOn.FieldLabel"
+            android:layout_marginTop="@dimen/space_xl"
+            android:labelFor="@id/login_username"
+            android:text="@string/field_username" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/login_username_layout"
-            style="@style/Widget.PlayOn.TextField"
+            style="@style/Widget.PlayOn.TextField.Plain.Surface"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xl"
-            android:hint="@string/field_username">
+            android:layout_height="wrap_content">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/login_username"
@@ -59,13 +65,17 @@
                 android:maxLength="20" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <TextView
+            style="@style/Widget.PlayOn.FieldLabel"
+            android:layout_marginTop="@dimen/space_md"
+            android:labelFor="@id/login_password"
+            android:text="@string/field_password" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/login_password_layout"
-            style="@style/Widget.PlayOn.TextField"
+            style="@style/Widget.PlayOn.TextField.Plain.Surface"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_md"
-            android:hint="@string/field_password"
             app:endIconMode="password_toggle">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -84,43 +94,58 @@
             android:layout_marginTop="@dimen/space_xl"
             android:text="@string/action_sign_in" />
 
+        <!-- Mode tamu: hanya saat Masuk jadi layar pertama -->
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:id="@+id/login_guest_group"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/space_sm"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/login_no_account"
-                android:textAppearance="@style/TextAppearance.PlayOn.Body" />
+                android:layout_marginTop="@dimen/space_lg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/stroke_thin"
+                    android:layout_weight="1"
+                    android:background="@color/outline" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_md"
+                    android:layout_marginEnd="@dimen/space_md"
+                    android:text="@string/auth_or"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                    android:textColor="@color/ink_tertiary" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/stroke_thin"
+                    android:layout_weight="1"
+                    android:background="@color/outline" />
+            </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/login_to_register"
-                style="@style/Widget.PlayOn.Button.Text"
-                android:layout_width="wrap_content"
+                android:id="@+id/login_guest"
+                style="@style/Widget.PlayOn.Button.Outline.Wide"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="@dimen/space_xs"
-                android:paddingEnd="@dimen/space_xs"
-                android:text="@string/login_to_register"
-                android:textColor="@color/brand"
-                android:textStyle="bold" />
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/login_guest" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:gravity="center_horizontal"
+                android:text="@string/login_guest_note"
+                android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                android:textColor="@color/ink_secondary" />
         </LinearLayout>
-
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/login_guest"
-            style="@style/Widget.PlayOn.Button.Text"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xl"
-            android:text="@string/login_guest" />
     </LinearLayout>
 </ScrollView>

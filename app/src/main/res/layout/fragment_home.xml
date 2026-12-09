@@ -26,7 +26,7 @@
         <include
             layout="@layout/view_logo"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/logo_height"
             android:layout_weight="1" />
 
         <com.example.playon.ui.common.AvatarView
@@ -42,40 +42,234 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <!-- Mode tamu: kosong dengan ajakan masuk -->
-        <LinearLayout
+        <!-- Mode tamu (Ref2 layar 04): kartu ajakan masuk dan apa saja yang didapat setelah masuk -->
+        <androidx.core.widget.NestedScrollView
             android:id="@+id/home_guest"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="@dimen/screen_padding"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="@dimen/space_xl"
             android:visibility="gone">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="@string/home_guest_title"
-                android:textAppearance="@style/TextAppearance.PlayOn.Title" />
+                android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_sm"
-                android:gravity="center"
-                android:text="@string/home_guest_body"
-                android:textAppearance="@style/TextAppearance.PlayOn.Body" />
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:background="@drawable/bg_card_navy">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/home_sign_in"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_xl"
-                android:paddingStart="@dimen/space_xxl"
-                android:paddingEnd="@dimen/space_xxl"
-                android:text="@string/action_sign_in" />
-        </LinearLayout>
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/deco_track"
+                        android:translationX="@dimen/space_xxxl" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_xl">
+
+                        <TextView
+                            style="@style/Widget.PlayOn.Tag"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:backgroundTint="@color/streak_soft"
+                            android:text="@string/home_guest_tag"
+                            android:textColor="@color/streak_fire" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_md"
+                            android:text="@string/home_guest_title"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Headline"
+                            android:textColor="@color/ink_inverse" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:text="@string/home_guest_body"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                            android:textColor="@color/on_navy_secondary" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/home_sign_in"
+                            style="@style/Widget.PlayOn.Button"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_lg"
+                            android:paddingStart="@dimen/space_xl"
+                            android:paddingEnd="@dimen/space_xl"
+                            android:text="@string/guest_prompt_action" />
+                    </LinearLayout>
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_lg">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_guest_features"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Overline" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="@dimen/icon_lg"
+                            android:layout_height="@dimen/icon_lg"
+                            android:background="@drawable/bg_icon_tile"
+                            android:backgroundTint="@color/brand_soft">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_sm"
+                                android:layout_height="@dimen/icon_sm"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_chart"
+                                app:tint="@color/brand" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_md"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/home_guest_f1_title"
+                                android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/home_guest_f1_body"
+                                android:textAppearance="@style/TextAppearance.PlayOn.Caption" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_lg"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="@dimen/icon_lg"
+                            android:layout_height="@dimen/icon_lg"
+                            android:background="@drawable/bg_icon_tile"
+                            android:backgroundTint="@color/streak_soft">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_sm"
+                                android:layout_height="@dimen/icon_sm"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_flame"
+                                app:tint="@color/streak_fire" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_md"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/home_guest_f2_title"
+                                android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/home_guest_f2_body"
+                                android:textAppearance="@style/TextAppearance.PlayOn.Caption" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_lg"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="@dimen/icon_lg"
+                            android:layout_height="@dimen/icon_lg"
+                            android:background="@drawable/bg_icon_tile"
+                            android:backgroundTint="@color/surface_variant">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_sm"
+                                android:layout_height="@dimen/icon_sm"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_route"
+                                app:tint="@color/ink" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_md"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/home_guest_f3_title"
+                                android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/home_guest_f3_body"
+                                android:textAppearance="@style/TextAppearance.PlayOn.Caption" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/home_guest_map"
+                    style="@style/Widget.PlayOn.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:text="@string/home_guest_map"
+                    app:icon="@drawable/ic_map_outline"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/ink" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/home_content"
@@ -360,7 +554,9 @@
                         android:layout_height="wrap_content"
                         android:minWidth="0dp"
                         android:text="@string/suggest_see_map"
+                        android:textColor="@color/brand"
                         app:icon="@drawable/ic_chevron_right"
+                        app:iconTint="@color/brand"
                         app:iconGravity="end"
                         app:iconSize="@dimen/icon_sm" />
                 </LinearLayout>
@@ -370,10 +566,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_xs"
-                    android:background="@drawable/bg_card"
-                    android:orientation="vertical"
-                    android:paddingTop="@dimen/space_xs"
-                    android:paddingBottom="@dimen/space_xs" />
+                    android:orientation="vertical" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </FrameLayout>

@@ -34,12 +34,14 @@ import com.example.playon.R;
 import com.example.playon.domain.GpsReadiness;
 import com.example.playon.domain.PaceCalculator;
 import com.example.playon.domain.RunFormat;
+import com.example.playon.domain.RunLength;
 import com.example.playon.model.GeoPoint;
 import com.example.playon.model.RunPlan;
 import com.example.playon.model.RunSnapshot;
 import com.example.playon.service.RunSessionStore;
 import com.example.playon.ui.Navigator;
 import com.example.playon.ui.common.Event;
+import com.example.playon.ui.common.LocationSettingsPrompt;
 import com.example.playon.ui.map.MapController;
 import com.example.playon.ui.map.MapStyles;
 import com.example.playon.ui.route.RoutePickerFragment;
@@ -62,9 +64,26 @@ public class RecordFragment extends Fragment {
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private TextView statusChip;
+    private TextView liveChip;
+    private TextView timeLabel;
     private TextView timeText;
+    private TextView paceLabel;
     private TextView paceText;
     private TextView distanceText;
+    private View stat3;
+    private View stat3Divider;
+    private TextView stat3Label;
+    private TextView stat3Value;
+    private TextView extraText;
+    private View pauseBanner;
+    private TextView pauseTitle;
+    private TextView pauseBody;
+    private View pauseNote;
+    private View coachCard;
+    private TextView coachText;
+    private MaterialButton finishButton;
+    /** Akurasi lokasi terakhir sebelum lari (meter), untuk chip "GPS SIAP · 8 m". */
+    private float preRunAccuracyM = Float.NaN;
     private View closeButton;
     private View idleControls;
     private View runControls;
@@ -84,6 +103,17 @@ public class RecordFragment extends Fragment {
     @Nullable private RunPlan shownPlan;
 
     private final Observer<Location> locationObserver = this::onPreRunLocation;
+    /** Lokasi HP mati: dialog "Aktifkan lokasi". Setelah dinyalakan, lokasi diminta ulang. */
+    private final LocationSettingsPrompt locationPrompt =
+            new LocationSettingsPrompt(this, this::onLocationTurnedOn);
+    private final Observer<Boolean> locationEnabledObserver = on -> {
+        if (Boolean.TRUE.equals(on)) {
+            onLocationTurnedOn();
+        } else {
+            renderStartButton();
+            renderStatusChip();
+        }
+    };
     private final Observer<Float> headingObserver = degrees -> map.setHeading(degrees);
 
     /** Sebelum lari: perbarui tombol Start dan status GPS tiap detik (batas 30 detik). */
@@ -145,9 +175,29 @@ public class RecordFragment extends Fragment {
         vm = new ViewModelProvider(this).get(RecordViewModel.class);
 
         statusChip = view.findViewById(R.id.record_status);
+        statusChip.setOnClickListener(v -> {
+            if (vm.hasLocationPermission() && !vm.isLocationEnabled()) {
+                locationPrompt.ask();
+            }
+        });
+        liveChip = view.findViewById(R.id.record_live);
+        timeLabel = view.findViewById(R.id.record_time_label);
         timeText = view.findViewById(R.id.record_time);
+        paceLabel = view.findViewById(R.id.record_stat2_label);
         paceText = view.findViewById(R.id.record_pace);
         distanceText = view.findViewById(R.id.record_distance);
+        stat3 = view.findViewById(R.id.record_stat3);
+        stat3Divider = view.findViewById(R.id.record_stat3_divider);
+        stat3Label = view.findViewById(R.id.record_stat3_label);
+        stat3Value = view.findViewById(R.id.record_stat3_value);
+        extraText = view.findViewById(R.id.record_extra);
+        pauseBanner = view.findViewById(R.id.record_pause_banner);
+        pauseTitle = view.findViewById(R.id.record_pause_title);
+        pauseBody = view.findViewById(R.id.record_pause_body);
+        pauseNote = view.findViewById(R.id.record_pause_note);
+        coachCard = view.findViewById(R.id.record_coach);
+        coachText = view.findViewById(R.id.record_coach_text);
+        finishButton = view.findViewById(R.id.record_finish);
         closeButton = view.findViewById(R.id.record_close);
         idleControls = view.findViewById(R.id.record_idle_controls);
         runControls = view.findViewById(R.id.record_run_controls);
@@ -189,7 +239,7 @@ public class RecordFragment extends Fragment {
                 vm.pause();
             }
         });
-        view.findViewById(R.id.record_finish).setOnClickListener(v -> confirmFinish());
+        finishButton.setOnClickListener(v -> confirmFinish());
 
         requireActivity().getOnBackPressedDispatcher()
                 .addCallback(getViewLifecycleOwner(), runBackCallback);
@@ -199,6 +249,7 @@ public class RecordFragment extends Fragment {
         vm.track().observe(getViewLifecycleOwner(), points -> map.setTrack(points));
         vm.plan().observe(getViewLifecycleOwner(), this::onPlan);
         vm.tip().observe(getViewLifecycleOwner(), t -> renderTip());
+        vm.coachLine().observe(getViewLifecycleOwner(), line -> renderPanel());
         view.findViewById(R.id.record_tip_close).setOnClickListener(v -> vm.dismissTip());
         vm.finished().observe(getViewLifecycleOwner(), this::onFinished);
         vm.errors().observe(getViewLifecycleOwner(), e -> {
@@ -303,11 +354,24 @@ public class RecordFragment extends Fragment {
         preRunLocation = true;
         vm.readiness().startWaiting(System.currentTimeMillis());
         vm.location().observe(getViewLifecycleOwner(), locationObserver);
+        vm.locationEnabled().observe(getViewLifecycleOwner(), locationEnabledObserver);
+        locationPrompt.askOnce();
+    }
+
+    /** Lokasi HP baru dinyalakan: hitung ulang batas 30 detik dan minta lokasi lagi. */
+    private void onLocationTurnedOn() {
+        if (status == RunSessionStore.Status.IDLE && preRunLocation) {
+            vm.readiness().startWaiting(System.currentTimeMillis());
+            vm.onLocationPermissionGranted();
+        }
+        renderStartButton();
+        renderStatusChip();
     }
 
     private void stopPreRunLocation() {
         if (preRunLocation) {
             vm.location().removeObserver(locationObserver);
+            vm.locationEnabled().removeObserver(locationEnabledObserver);
             preRunLocation = false;
         }
     }
@@ -317,6 +381,7 @@ public class RecordFragment extends Fragment {
             return;
         }
         vm.onPreRunLocation(location);
+        preRunAccuracyM = location.hasAccuracy() ? location.getAccuracy() : Float.NaN;
         showUserLocation(location);
         renderStartButton();
         renderStatusChip();
@@ -339,6 +404,10 @@ public class RecordFragment extends Fragment {
     private void onMyLocation() {
         if (!vm.hasLocationPermission()) {
             requestLocationPermission();
+            return;
+        }
+        if (!vm.isLocationEnabled()) {
+            locationPrompt.ask();
             return;
         }
         vm.setFollowing(true);
@@ -371,14 +440,8 @@ public class RecordFragment extends Fragment {
 
     private void onSnapshot(@Nullable RunSnapshot s) {
         lastSnapshot = s;
-        if (s == null) {
-            timeText.setText(RunFormat.duration(0));
-            paceText.setText(PaceCalculator.format(Double.NaN));
-            distanceText.setText(RunFormat.km(0));
-        } else {
-            timeText.setText(RunFormat.duration(s.durationS));
-            paceText.setText(PaceCalculator.format(s.avgPaceSecPerKm));
-            distanceText.setText(RunFormat.km(s.distanceM));
+        renderPanel();
+        if (s != null) {
             if (s.hasLocation) {
                 Location l = new Location("playon");
                 l.setLatitude(s.lat);
@@ -396,7 +459,8 @@ public class RecordFragment extends Fragment {
     private void onPlan(@Nullable RunPlan plan) {
         vm.onPlanChanged(plan);
         boolean hasRoute = plan != null && plan.hasRoute();
-        routeRow.setVisibility(hasRoute ? View.VISIBLE : View.GONE);
+        routeRow.setVisibility(hasRoute && status == RunSessionStore.Status.IDLE
+                ? View.VISIBLE : View.GONE);
         if (!hasRoute) {
             map.setRoute(null);
             shownPlan = null;
@@ -433,24 +497,22 @@ public class RecordFragment extends Fragment {
         }
     }
 
-    /** Tunggu panel terukur (baris rute baru saja muncul) supaya rute tidak tertutup panel. */
+    /** Tunggu tata letak selesai (baris rute baru saja muncul) supaya rute pas di ruang peta. */
     private void showWholeRoute(List<GeoPoint> points) {
+        centeredOnce = true;   // posisi pertama tidak boleh menarik kamera dari rute
         View root = requireView();
-        View panel = root.findViewById(R.id.record_panel);
-        panel.post(() -> {
+        View mapView = root.findViewById(R.id.record_map);
+        mapView.post(() -> {
             if (map == null || getView() == null) {
                 return;
             }
             int edge = getResources().getDimensionPixelSize(R.dimen.space_xxl);
-            View mapView = root.findViewById(R.id.record_map);
             int mapTop = windowY(mapView);
-            int mapBottom = mapTop + mapView.getHeight();
-            View close = root.findViewById(R.id.record_close);
-            int top = windowY(close) + close.getHeight() - mapTop + edge;
             View tip = root.findViewById(R.id.record_tip);
-            View above = tip.getVisibility() == View.VISIBLE ? tip : panel;
-            int bottom = Math.max(0, mapBottom - windowY(above)) + edge;
-            map.showAll(points, edge, top, edge, bottom, false);
+            View above = tip.getVisibility() == View.VISIBLE ? tip
+                    : root.findViewById(R.id.record_top);
+            int top = windowY(above) + above.getHeight() - mapTop + edge;
+            map.showAll(points, edge, top, edge, edge, false);
         });
     }
 
@@ -503,9 +565,140 @@ public class RecordFragment extends Fragment {
         runControls.setVisibility(idle ? View.GONE : View.VISIBLE);
         closeButton.setVisibility(idle ? View.VISIBLE : View.GONE);
         routeRemove.setVisibility(idle ? View.VISIBLE : View.GONE);
+        RunPlan plan = shownPlan;
+        routeRow.setVisibility(idle && plan != null && plan.hasRoute() ? View.VISIBLE : View.GONE);
         renderRouteRow();
+        // Saat dijeda: Lanjut jadi tombol utama (magenta), Selesai jadi navy.
         pauseButton.setText(paused ? R.string.record_resume : R.string.record_pause);
-        pauseButton.setIconResource(paused ? R.drawable.ic_play : R.drawable.ic_pause);
+        pauseButton.setIconResource(paused ? R.drawable.ic_start : R.drawable.ic_pause);
+        pauseButton.setBackgroundTintList(colors(paused ? R.color.brand : R.color.ink));
+        finishButton.setBackgroundTintList(colors(paused ? R.color.ink : R.color.brand));
+        renderPanel();
+    }
+
+    /** Angka dan kartu di panel bawah untuk keadaan sebelum lari, saat lari, dan dijeda. */
+    private void renderPanel() {
+        if (timeText == null) {
+            return;
+        }
+        RunSnapshot s = lastSnapshot;
+        boolean idle = status == RunSessionStore.Status.IDLE;
+        boolean paused = status == RunSessionStore.Status.PAUSED;
+        boolean running = !idle && !paused;
+        int durationS = s == null || idle ? 0 : s.durationS;
+        double avg = s == null || idle ? Double.NaN : s.avgPaceSecPerKm;
+
+        timeLabel.setText(idle ? R.string.record_label_time : paused
+                ? R.string.record_label_duration_paused : R.string.record_label_duration);
+        timeLabel.setTextColor(color(paused ? R.color.warning_text : R.color.ink_secondary));
+        timeText.setText(heroDuration(durationS));
+        timeText.setTextColor(color(paused ? R.color.ink_secondary : R.color.ink));
+
+        distanceText.setText(RunFormat.km(s == null || idle ? 0 : s.distanceM));
+        distanceText.setTextColor(color(running ? R.color.brand : R.color.ink));
+
+        if (running) {
+            paceLabel.setText(R.string.record_label_current_pace);
+            paceText.setText(PaceCalculator.format(s == null ? Double.NaN : s.currentPaceSecPerKm));
+        } else {
+            paceLabel.setText(R.string.record_label_avg_pace);
+            paceText.setText(idle
+                    ? getString(R.string.record_pace_with_unit, PaceCalculator.format(avg))
+                    : PaceCalculator.format(avg));
+        }
+
+        stat3.setVisibility(idle ? View.GONE : View.VISIBLE);
+        stat3Divider.setVisibility(idle ? View.GONE : View.VISIBLE);
+        if (paused) {
+            stat3Label.setText(R.string.record_label_segment);
+            stat3Value.setText(getString(R.string.record_segment_value,
+                    Math.max(1, s == null ? 1 : s.segment)));
+            stat3Value.setTextColor(color(R.color.warning_text));
+        } else {
+            stat3Label.setText(R.string.record_label_avg);
+            stat3Value.setText(PaceCalculator.format(avg));
+            stat3Value.setTextColor(color(R.color.ink));
+        }
+
+        String extra = running && s != null ? extraLine(s) : null;
+        extraText.setVisibility(extra == null ? View.GONE : View.VISIBLE);
+        extraText.setText(extra);
+
+        pauseBanner.setVisibility(paused ? View.VISIBLE : View.GONE);
+        pauseNote.setVisibility(paused ? View.VISIBLE : View.GONE);
+        if (paused) {
+            boolean auto = s != null && s.autoPaused;
+            pauseTitle.setText(auto ? R.string.record_pause_title_auto : R.string.record_pause_title);
+            pauseBody.setText(auto
+                    ? getString(R.string.record_pause_body_auto, vm.settings().autoPauseDelayS)
+                    : getString(R.string.record_pause_body));
+        }
+
+        String coach = running ? coachLine() : null;
+        coachCard.setVisibility(coach == null ? View.GONE : View.VISIBLE);
+        coachText.setText(coach);
+
+        renderLiveChip();
+    }
+
+    /** Baris coach terakhir (split per km), atau target pace sebelum km pertama. */
+    @Nullable
+    private String coachLine() {
+        String line = vm.coachLine().getValue();
+        if (line != null) {
+            return line;
+        }
+        RunPlan plan = shownPlan;
+        if (plan != null && plan.targetTimeS > 0 && plan.targetDistM > 0) {
+            double pace = plan.targetTimeS / (plan.targetDistM / 1000.0);
+            return getString(R.string.record_coach_target, PaceCalculator.format(pace));
+        }
+        return null;
+    }
+
+    /** "Langkah: 2.520 (164 spm)  ·  Elevasi: +22 m"; langkah hanya kalau dihitung. */
+    private String extraLine(RunSnapshot s) {
+        String elevation = getString(R.string.record_extra_elevation,
+                (int) Math.round(Math.max(0, s.elevGainM)));
+        if (s.steps < 0) {
+            return elevation;
+        }
+        String steps = String.format(java.util.Locale.forLanguageTag("id"), "%,d", s.steps);
+        String stepText = s.cadenceSpm > 0
+                ? getString(R.string.record_extra_steps_cadence, steps, s.cadenceSpm)
+                : getString(R.string.record_extra_steps, steps);
+        return stepText + getString(R.string.record_extra_separator) + elevation;
+    }
+
+    /** "00:00" di bawah satu jam (seperti stopwatch), "1:02:03" setelahnya. */
+    private static String heroDuration(int seconds) {
+        if (seconds >= 3600) {
+            return RunFormat.duration(seconds);
+        }
+        return String.format(java.util.Locale.US, "%02d:%02d", seconds / 60, seconds % 60);
+    }
+
+    /** Chip navy "MEREKAM · GPS 6 m" di kiri atas selama lari berjalan. */
+    private void renderLiveChip() {
+        RunSnapshot s = lastSnapshot;
+        boolean running = status == RunSessionStore.Status.RUNNING;
+        liveChip.setVisibility(running ? View.VISIBLE : View.GONE);
+        if (!running) {
+            return;
+        }
+        if (s != null && s.hasLocation && !Float.isNaN(s.accuracyM)) {
+            liveChip.setText(getString(R.string.chip_live, Math.round(s.accuracyM)));
+        } else {
+            liveChip.setText(R.string.chip_live_no_gps);
+        }
+    }
+
+    private int color(@ColorRes int res) {
+        return ContextCompat.getColor(requireContext(), res);
+    }
+
+    private ColorStateList colors(@ColorRes int res) {
+        return ColorStateList.valueOf(color(res));
     }
 
     /** Start aktif setelah GPS siap, atau setelah 30 detik menunggu (dengan peringatan). */
@@ -515,45 +708,62 @@ public class RecordFragment extends Fragment {
         }
         long now = System.currentTimeMillis();
         GpsReadiness r = vm.readiness();
-        boolean enabled = !vm.hasLocationPermission() || r.isReady(now) || r.canStartAnyway(now);
+        // Tanpa izin atau lokasi HP mati, Start tetap bisa diketuk untuk memintanya.
+        boolean enabled = !vm.hasLocationPermission() || !vm.isLocationEnabled()
+                || r.isReady(now) || r.canStartAnyway(now);
         startButton.setEnabled(enabled && vm.hasGpsHardware());
     }
 
     private void renderStatusChip() {
         long now = System.currentTimeMillis();
+        boolean locationOff = vm.hasLocationPermission() && !vm.isLocationEnabled();
         if (status == RunSessionStore.Status.IDLE) {
             if (!vm.hasLocationPermission()) {
-                showChip(R.string.record_gps_off, R.color.error);
+                showChip(getString(R.string.chip_gps_off), R.color.error);
+            } else if (locationOff) {
+                showChip(getString(R.string.chip_location_off), R.color.error);
             } else if (vm.readiness().isReady(now)) {
-                showChip(R.string.record_gps_ready, R.color.success);
+                showChip(Float.isNaN(preRunAccuracyM) ? getString(R.string.chip_gps_searching)
+                        : getString(R.string.chip_gps_ready, Math.round(preRunAccuracyM)),
+                        R.color.success);
             } else if (vm.readiness().canStartAnyway(now)) {
-                showChip(R.string.record_gps_weak, R.color.warning);
+                showChip(Float.isNaN(preRunAccuracyM) ? getString(R.string.chip_gps_weak)
+                        : getString(R.string.chip_gps_weak_acc, Math.round(preRunAccuracyM)),
+                        R.color.warning);
             } else {
-                showChip(R.string.record_gps_searching, R.color.ink_secondary);
+                showChip(getString(R.string.chip_gps_searching), R.color.ink_tertiary);
             }
             return;
         }
         RunSnapshot s = lastSnapshot;
-        if (status == RunSessionStore.Status.PAUSED) {
-            showChip(s != null && s.autoPaused
-                    ? R.string.record_status_auto_paused : R.string.record_status_paused,
-                    R.color.warning);
+        if (locationOff) {
+            showChip(getString(R.string.chip_location_off), R.color.error);
+        } else if (status == RunSessionStore.Status.PAUSED) {
+            statusChip.setVisibility(View.GONE);   // banner jeda sudah menjelaskan
+        } else if (s != null && s.offRoute) {
+            showChip(getString(R.string.chip_off_route), R.color.error);
         } else if (s == null || !s.gpsReady) {
-            showChip(s == null || !s.hasLocation
-                    ? R.string.record_gps_searching : R.string.record_gps_weak, R.color.warning);
-        } else if (s.offRoute) {
-            showChip(R.string.record_off_route, R.color.error);
+            showChip(getString(s == null || !s.hasLocation
+                    ? R.string.chip_gps_searching : R.string.chip_gps_weak), R.color.warning);
+        } else if (vm.settings().autoPause) {
+            showChip(getString(R.string.chip_auto_pause, vm.settings().autoPauseDelayS), 0);
         } else {
             statusChip.setVisibility(View.GONE);   // lari lancar: peta dibiarkan bersih
         }
     }
 
-    private void showChip(@StringRes int text, @ColorRes int color) {
+    /** Chip status kanan atas; {@code dotColor} 0 berarti tanpa titik warna. */
+    private void showChip(String text, @ColorRes int dotColor) {
         statusChip.setVisibility(View.VISIBLE);
         statusChip.setText(text);
-        int c = ContextCompat.getColor(requireContext(), color);
-        statusChip.setTextColor(c);
-        TextViewCompat.setCompoundDrawableTintList(statusChip, ColorStateList.valueOf(c));
+        if (dotColor == 0) {
+            TextViewCompat.setCompoundDrawablesRelativeWithIntrinsicBounds(statusChip, 0, 0, 0, 0);
+        } else {
+            TextViewCompat.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    statusChip, R.drawable.ic_status_dot, 0, 0, 0);
+            TextViewCompat.setCompoundDrawableTintList(statusChip, colors(dotColor));
+        }
+        statusChip.setTextColor(color(dotColor == R.color.error ? R.color.error : R.color.ink));
     }
 
     /** Layar tetap menyala dan tombol back khusus hanya berlaku selama lari dan tab terlihat. */
@@ -582,6 +792,10 @@ public class RecordFragment extends Fragment {
             requestLocationPermission();
             return;
         }
+        if (!vm.isLocationEnabled()) {
+            locationPrompt.ask();
+            return;
+        }
         long now = System.currentTimeMillis();
         if (vm.readiness().isReady(now)) {
             proceedStart();
@@ -607,6 +821,22 @@ public class RecordFragment extends Fragment {
 
     private void confirmFinish() {
         RunSnapshot s = lastSnapshot;
+        double dist = s == null ? 0 : s.distanceM;
+        long dur = s == null ? 0 : s.durationS;
+        if (!RunLength.canSave(dist, dur)) {
+            // Terlalu pendek untuk disimpan: hanya bisa lanjut lari atau dibuang.
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.record_too_short_title)
+                    .setMessage(getString(R.string.record_too_short_body,
+                            RunFormat.km(dist), RunFormat.duration(dur)))
+                    .setPositiveButton(R.string.record_discard, (d, w) -> {
+                        vm.discard();
+                        toast(R.string.record_discarded);
+                    })
+                    .setNegativeButton(R.string.record_keep_running, null)
+                    .show();
+            return;
+        }
         String body = getString(R.string.record_finish_body,
                 RunFormat.km(s == null ? 0 : s.distanceM),
                 RunFormat.duration(s == null ? 0 : s.durationS));

@@ -19,21 +19,21 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="@dimen/space_xs"
+        android:paddingStart="@dimen/screen_padding"
         android:paddingTop="@dimen/space_sm"
         android:paddingEnd="@dimen/screen_padding"
         android:paddingBottom="@dimen/space_sm">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/picker_back"
-            style="@style/Widget.PlayOn.IconButton"
+            style="@style/Widget.PlayOn.BackButton"
             android:contentDescription="@string/action_back"
-            app:icon="@drawable/ic_back" />
+            app:icon="@drawable/ic_chevron_left" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/space_xs"
+            android:layout_marginStart="@dimen/space_md"
             android:text="@string/picker_title"
             android:textAppearance="@style/TextAppearance.PlayOn.Title" />
     </LinearLayout>
@@ -79,15 +79,23 @@
                     android:baselineAligned="false"
                     android:orientation="horizontal">
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/picker_distance_layout"
-                        style="@style/Widget.PlayOn.TextField"
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/space_sm"
                         android:layout_weight="1"
-                        android:hint="@string/picker_distance"
-                        app:helperText="@string/picker_distance_helper"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Widget.PlayOn.FieldLabel"
+                            android:labelFor="@id/picker_distance"
+                            android:text="@string/picker_distance_label" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/picker_distance_layout"
+                        style="@style/Widget.PlayOn.TextField.Plain"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         app:suffixText="@string/record_unit_km">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -100,16 +108,25 @@
                             android:maxLength="5"
                             android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
                     </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/picker_time_layout"
-                        style="@style/Widget.PlayOn.TextField"
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/space_sm"
                         android:layout_weight="1"
-                        android:hint="@string/picker_time"
-                        app:helperText="@string/picker_time_helper"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Widget.PlayOn.FieldLabel"
+                            android:labelFor="@id/picker_time"
+                            android:text="@string/picker_time_label" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/picker_time_layout"
+                        style="@style/Widget.PlayOn.TextField.Plain"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         app:suffixText="@string/unit_minutes">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -121,6 +138,7 @@
                             android:maxLength="3"
                             android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
                     </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
                 </LinearLayout>
 
                 <LinearLayout
@@ -169,6 +187,14 @@
                     android:text="@string/picker_generate"
                     app:icon="@drawable/ic_route"
                     app:iconGravity="textStart" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:text="@string/picker_validation_hint"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                    android:textColor="@color/ink_tertiary" />
 
                 <TextView
                     android:id="@+id/picker_error"
@@ -236,44 +262,56 @@
                     app:shapeAppearance="@style/Shape.PlayOn.Medium" />
             </LinearLayout>
 
-            <!-- Saran rute (P1): favorit, jaga streak, naik level -->
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Ref2: dua tab, Saran rute dan Rute tersimpan -->
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/picker_tabs"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_xl"
-                android:layout_marginBottom="@dimen/space_sm"
-                android:text="@string/picker_suggest"
-                android:textAppearance="@style/TextAppearance.PlayOn.Overline" />
+                android:layout_marginTop="@dimen/space_lg"
+                android:layout_marginBottom="@dimen/space_md"
+                app:checkedButton="@id/picker_tab_suggest"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <Button
+                    android:id="@+id/picker_tab_suggest"
+                    style="@style/Widget.PlayOn.SegmentButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/picker_tab_suggest" />
+
+                <Button
+                    android:id="@+id/picker_tab_saved"
+                    style="@style/Widget.PlayOn.SegmentButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/picker_tab_saved" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <LinearLayout
                 android:id="@+id/picker_suggest_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_card"
-                android:orientation="vertical"
-                android:paddingTop="@dimen/space_xs"
-                android:paddingBottom="@dimen/space_xs" />
+                android:orientation="vertical" />
 
             <!-- Rute tersimpan (P1): daftar tanpa peta -->
             <TextView
-                android:id="@+id/picker_saved_label"
-                android:layout_width="wrap_content"
+                android:id="@+id/picker_saved_empty"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_xl"
-                android:layout_marginBottom="@dimen/space_sm"
-                android:text="@string/picker_saved"
-                android:textAppearance="@style/TextAppearance.PlayOn.Overline"
-                android:visibility="gone"
-                tools:visibility="visible" />
+                android:gravity="center_horizontal"
+                android:padding="@dimen/space_xl"
+                android:text="@string/picker_saved_empty"
+                android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                android:visibility="gone" />
 
             <LinearLayout
                 android:id="@+id/picker_saved_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_card"
                 android:orientation="vertical"
-                android:paddingTop="@dimen/space_xs"
-                android:paddingBottom="@dimen/space_xs"
                 android:visibility="gone"
                 tools:visibility="visible" />
         </LinearLayout>

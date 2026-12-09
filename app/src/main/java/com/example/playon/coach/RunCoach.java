@@ -11,8 +11,10 @@ import com.example.playon.domain.KmAnnouncer;
 import com.example.playon.domain.OffRouteDetector;
 import com.example.playon.domain.PaceCalculator;
 import com.example.playon.domain.PolylineMatcher;
+import com.example.playon.domain.RunFormat;
 import com.example.playon.model.RecordSettings;
 import com.example.playon.model.RunPlan;
+import com.example.playon.service.RunSessionStore;
 import com.example.playon.ui.common.RunText;
 
 import java.util.ArrayList;
@@ -94,7 +96,19 @@ public class RunCoach {
     /** Dipanggil tiap detik selama lari berjalan. */
     public void onProgress(double distanceM, int durationS) {
         KmAnnouncer.Split split = km.onProgress(distanceM, durationS);
-        if (split == null || !settings.voiceCoach) {
+        if (split == null) {
+            return;
+        }
+        // Teks di layar selalu diperbarui, walau coach suara dimatikan.
+        String line = context.getString(R.string.coach_card_km, split.km,
+                RunFormat.duration(split.splitS));
+        if (split.deviationS != 0) {
+            line += " · " + context.getString(split.deviationS > 0
+                    ? R.string.coach_card_slow : R.string.coach_card_fast,
+                    RunFormat.duration(Math.abs(split.deviationS)));
+        }
+        RunSessionStore.get().setCoachLine(line);
+        if (!settings.voiceCoach) {
             return;
         }
         StringBuilder text = new StringBuilder(context.getString(R.string.coach_km, split.km,

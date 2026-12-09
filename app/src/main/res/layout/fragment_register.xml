@@ -14,11 +14,11 @@
         android:orientation="vertical"
         android:padding="@dimen/screen_padding">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/register_back"
-            style="@style/Widget.PlayOn.IconButton"
-            android:contentDescription="@string/action_back"
-            app:icon="@drawable/ic_back" />
+        <include
+            layout="@layout/view_logo"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/logo_height"
+            android:layout_marginTop="@dimen/space_xl" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -34,40 +34,70 @@
             android:text="@string/register_subtitle"
             android:textAppearance="@style/TextAppearance.PlayOn.Body" />
 
-        <!-- Foto profil opsional -->
-        <FrameLayout
+        <include layout="@layout/view_auth_tabs" />
+
+        <!-- Foto profil opsional: kartu, ketuk di mana saja untuk memilih dari galeri -->
+        <LinearLayout
             android:id="@+id/register_photo"
-            android:layout_width="@dimen/avatar_lg"
-            android:layout_height="@dimen/avatar_lg"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/space_xl"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/register_photo">
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:background="@drawable/bg_card"
+            android:contentDescription="@string/register_photo"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/space_lg">
 
             <com.example.playon.ui.common.AvatarView
                 android:id="@+id/register_avatar"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="@dimen/avatar_md"
+                android:layout_height="@dimen/avatar_md"
                 android:importantForAccessibility="no" />
 
-            <ImageView
-                android:layout_width="@dimen/avatar_sm"
-                android:layout_height="@dimen/avatar_sm"
-                android:layout_gravity="bottom|end"
-                android:background="@drawable/bg_circle_brand_soft"
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_lg"
+                android:layout_weight="1"
                 android:importantForAccessibility="no"
-                android:padding="@dimen/space_sm"
-                android:src="@drawable/ic_camera"
-                app:tint="@color/brand" />
-        </FrameLayout>
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/register_photo_title"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/register_photo_body"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                    android:textColor="@color/ink_secondary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:text="@string/register_photo_pick"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                    android:textColor="@color/brand"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/Widget.PlayOn.FieldLabel"
+            android:layout_marginTop="@dimen/space_lg"
+            android:labelFor="@id/register_name"
+            android:text="@string/field_name" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/register_name_layout"
-            style="@style/Widget.PlayOn.TextField"
+            style="@style/Widget.PlayOn.TextField.Plain.Surface"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xl"
-            android:hint="@string/field_name">
+            android:layout_height="wrap_content">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/register_name"
@@ -79,13 +109,17 @@
                 android:maxLength="40" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <TextView
+            style="@style/Widget.PlayOn.FieldLabel"
+            android:layout_marginTop="@dimen/space_md"
+            android:labelFor="@id/register_username"
+            android:text="@string/field_username_unique" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/register_username_layout"
-            style="@style/Widget.PlayOn.TextField"
+            style="@style/Widget.PlayOn.TextField.Plain.Surface"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_md"
-            android:hint="@string/field_username"
             app:helperText="@string/field_username_helper">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -98,15 +132,18 @@
                 android:maxLength="20" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <TextView
+            style="@style/Widget.PlayOn.FieldLabel"
+            android:layout_marginTop="@dimen/space_md"
+            android:labelFor="@id/register_password"
+            android:text="@string/field_password_min" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/register_password_layout"
-            style="@style/Widget.PlayOn.TextField"
+            style="@style/Widget.PlayOn.TextField.Plain.Surface"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_md"
-            android:hint="@string/field_password"
-            app:endIconMode="password_toggle"
-            app:helperText="@string/field_password_helper">
+            app:endIconMode="password_toggle">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/register_password"
@@ -123,5 +160,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xl"
             android:text="@string/register_submit" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:gravity="center_horizontal"
+            android:text="@string/register_note"
+            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+            android:textColor="@color/ink_secondary" />
     </LinearLayout>
 </ScrollView>

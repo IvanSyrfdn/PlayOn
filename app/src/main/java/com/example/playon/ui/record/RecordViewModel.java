@@ -59,6 +59,8 @@ public class RecordViewModel extends AndroidViewModel {
     @Nullable private GeminiClient.Request tipCall;
     @Nullable private RunPlan tipPlan;
     @Nullable private String dismissedTipKey;
+    /** True selama "Rute lain" mengganti rute: kartu saran yang sudah ditutup tetap tertutup. */
+    private boolean keepTipDismissed;
     @Nullable private String shownTipKey;
 
     public RecordViewModel(@NonNull Application app) {
@@ -75,12 +77,25 @@ public class RecordViewModel extends AndroidViewModel {
         return locationRepo.location();
     }
 
+    /** Ringkasan coach terakhir dari sesi lari (kartu "COACH"). */
+    public LiveData<String> coachLine() {
+        return RunSessionStore.get().coachLine();
+    }
+
     public CompassLiveData heading() {
         return compass;
     }
 
     public boolean hasLocationPermission() {
         return locationRepo.hasPermission();
+    }
+
+    public boolean isLocationEnabled() {
+        return locationRepo.isLocationEnabled();
+    }
+
+    public LiveData<Boolean> locationEnabled() {
+        return locationRepo.locationEnabled();
     }
 
     public void onLocationPermissionGranted() {
@@ -183,8 +198,10 @@ public class RecordViewModel extends AndroidViewModel {
                     routeCall = null;
                     routeLoading.setValue(false);
                     if (result.isOk()) {
+                        keepTipDismissed = true;
                         store.setPlan(RunPlan.forRoute(result.route, plan.targetDistM,
                                 plan.targetTimeS));
+                        keepTipDismissed = false;
                     } else {
                         routeErrors.setValue(new Event<>(RouteErrors.message(result.error)));
                     }
@@ -200,12 +217,17 @@ public class RecordViewModel extends AndroidViewModel {
     /**
      * Rencana lari berganti: minta saran untuk rute baru (Gemini, cadangan berbasis aturan).
      * Saran untuk target yang sama tidak diminta ulang, termasuk setelah "Rute lain".
+     * Kartu yang ditutup hanya tertutup untuk rute itu (dan "Rute lain"-nya); memilih rute lagi
+     * dari Pilih Rute, Maps, atau Beranda menampilkannya lagi dari cache.
      */
     public void onPlanChanged(@Nullable RunPlan plan) {
         if (plan == tipPlan) {
             return;
         }
         tipPlan = plan;
+        if (!keepTipDismissed) {
+            dismissedTipKey = null;
+        }
         if (tipCall != null) {
             tipCall.cancel();
             tipCall = null;

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ref2: tab Masuk | Daftar di layar akun. Tab aktif dipilih dari kode. -->
+<com.google.android.material.button.MaterialButtonToggleGroup xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/auth_tabs"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/space_xl"
+    app:selectionRequired="true"
+    app:singleSelection="true">
+
+    <Button
+        android:id="@+id/auth_tab_sign_in"
+        style="@style/Widget.PlayOn.SegmentButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/auth_tab_sign_in" />
+
+    <Button
+        android:id="@+id/auth_tab_register"
+        style="@style/Widget.PlayOn.SegmentButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/auth_tab_register" />
+</com.google.android.material.button.MaterialButtonToggleGroup>

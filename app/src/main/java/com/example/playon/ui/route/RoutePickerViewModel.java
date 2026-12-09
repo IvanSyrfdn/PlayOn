@@ -96,7 +96,7 @@ public class RoutePickerViewModel extends AndroidViewModel {
     public void onLocation(@Nullable Location location) {
         if (location != null) {
             lastLocation = location;
-            if (!suggestionsNearUser) {
+            if (!suggestionsNearUser && LocationRepository.isFresh(location)) {
                 // Rute loop saran dibuat dari posisi pertama yang didapat.
                 suggestionsNearUser = true;
                 suggestions.refresh(new GeoPoint(location.getLatitude(), location.getLongitude()));

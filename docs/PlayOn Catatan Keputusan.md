@@ -107,6 +107,12 @@ Log keputusan dari sesi briefing, sebagai bahan plan master. Urut sesuai waktu d
 - Sebagian besar task dikerjakan satu orang secara berurutan, jadi pembagian tugas tidak perlu diseimbangkan dulu.
 - Git diurus belakangan. Fokus aplikasinya jadi dulu.
 
+## Keputusan putaran 7 (9 Desember malam)
+
+- AI search dibiarkan seperti sekarang: parser dulu, Gemini hanya untuk kalimat tanpa jarak.
+- Lari di bawah 250 m atau di bawah 5 menit tidak disimpan (hanya bisa dibuang).
+- Syarat hari lari streak tetap "≥ 1 km atau ≥ 10 menit".
+
 ## Lain-lain
 
 - Pembagian tugas dibahas di bagian bawah plan master. Fokus ke teknis dulu.

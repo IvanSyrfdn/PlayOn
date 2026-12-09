@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.playon.R;
+import com.example.playon.data.RunRepository;
 import com.example.playon.data.SessionStore;
 import com.example.playon.db.RouteEntity;
 import com.example.playon.db.RunEntity;
@@ -44,6 +45,7 @@ import com.example.playon.ui.common.RouteNameDialog;
 import com.example.playon.ui.common.RunText;
 import com.example.playon.ui.common.StatView;
 import com.google.android.material.button.MaterialButton;
+import com.example.playon.ui.common.LocationSettingsPrompt;
 import com.example.playon.ui.map.MapController;
 import com.example.playon.ui.map.MapStyles;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -84,6 +86,12 @@ public class MapsFragment extends Fragment {
     private boolean centeredOnce;
 
     private final Observer<Location> locationObserver = this::onLocation;
+    /** Lokasi HP mati: dialog "Aktifkan lokasi". Setelah dinyalakan, lokasi diminta ulang. */
+    private final LocationSettingsPrompt locationPrompt =
+            new LocationSettingsPrompt(this, () -> {
+                vm.onLocationPermissionGranted();
+                vm.setFollowing(true);
+            });
     private final Observer<Float> headingObserver = this::onHeading;
 
     private final ActivityResultLauncher<String[]> permissionLauncher = registerForActivityResult(
@@ -217,6 +225,9 @@ public class MapsFragment extends Fragment {
             map.onResume();
             map.retryIfFailed();
             vm.location().observe(getViewLifecycleOwner(), locationObserver);
+            if (vm.hasLocationPermission()) {
+                locationPrompt.askOnce();
+            }
             consumeRequest();
             if (vm.heading().isAvailable()) {
                 vm.heading().observe(getViewLifecycleOwner(), headingObserver);
@@ -258,6 +269,10 @@ public class MapsFragment extends Fragment {
             requestLocationPermission();
             return;
         }
+        if (!vm.isLocationEnabled()) {
+            locationPrompt.ask();
+            return;
+        }
         vm.setFollowing(true);
         GeoPoint p = map.getUserPosition();
         if (p == null) {
@@ -296,11 +311,11 @@ public class MapsFragment extends Fragment {
         requireActivity().getOnBackPressedDispatcher()
                 .addCallback(getViewLifecycleOwner(), backCallback);
 
-        panelAdapter = new RouteListAdapter(this::onItemClicked);
+        panelAdapter = new RouteListAdapter(new RunRepository(requireContext()), this::onItemClicked);
         RecyclerView panelList = view.findViewById(R.id.maps_panel_list);
         panelList.setLayoutManager(new LinearLayoutManager(requireContext()));
         panelList.setAdapter(panelAdapter);
-        resultsAdapter = new RouteListAdapter(this::onItemClicked);
+        resultsAdapter = new RouteListAdapter(new RunRepository(requireContext()), this::onItemClicked);
         RecyclerView resultsList = view.findViewById(R.id.maps_results_list);
         resultsList.setLayoutManager(new LinearLayoutManager(requireContext()));
         resultsList.setAdapter(resultsAdapter);
@@ -308,7 +323,7 @@ public class MapsFragment extends Fragment {
         view.findViewById(R.id.maps_history).setOnClickListener(v -> openPanel(PANEL_HISTORY));
         view.findViewById(R.id.maps_saved).setOnClickListener(v -> openPanel(PANEL_SAVED));
         view.findViewById(R.id.maps_panel_close).setOnClickListener(v -> openPanel(PANEL_NONE));
-        view.findViewById(R.id.maps_card_close).setOnClickListener(v -> browser.clearSelection());
+        view.findViewById(R.id.maps_card_close).setOnClickListener(v -> browser.cancelSelection());
         view.findViewById(R.id.maps_card_start).setOnClickListener(v -> browser.startRun());
         view.findViewById(R.id.maps_card_save).setOnClickListener(v -> onSaveClicked());
 
@@ -389,7 +404,7 @@ public class MapsFragment extends Fragment {
         } else if (panel != PANEL_NONE) {
             openPanel(PANEL_NONE);
         } else if (browser.selection().getValue() != null) {
-            browser.clearSelection();
+            browser.cancelSelection();
         }
         updateBackCallback();
     }
@@ -456,8 +471,7 @@ public class MapsFragment extends Fragment {
                 continue;
             }
             items.add(new RouteListAdapter.Item(r, title,
-                    getString(R.string.maps_item_subtitle, RunFormat.km(r.actualDistM), date),
-                    R.drawable.ic_history));
+                    getString(R.string.maps_item_subtitle, RunFormat.km(r.actualDistM), date)));
         }
         return items;
     }
@@ -476,8 +490,7 @@ public class MapsFragment extends Fragment {
             String used = e.lastUsedTs > 0 ? RunText.shortDate(e.lastUsedTs)
                     : RunText.shortDate(e.createdTs);
             items.add(new RouteListAdapter.Item(e, name,
-                    getString(R.string.maps_item_subtitle, RunFormat.km(e.distanceM), used),
-                    R.drawable.ic_bookmark_filled));
+                    getString(R.string.maps_item_subtitle, RunFormat.km(e.distanceM), used)));
         }
         return items;
     }

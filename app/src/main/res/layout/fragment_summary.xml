@@ -18,33 +18,33 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="@dimen/space_xs"
+        android:paddingStart="@dimen/screen_padding"
         android:paddingTop="@dimen/space_sm"
-        android:paddingEnd="@dimen/space_xs"
+        android:paddingEnd="@dimen/screen_padding"
         android:paddingBottom="@dimen/space_sm">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/summary_back"
-            style="@style/Widget.PlayOn.IconButton"
+            style="@style/Widget.PlayOn.BackButton"
             android:contentDescription="@string/action_back"
-            app:icon="@drawable/ic_back" />
+            app:icon="@drawable/ic_chevron_left" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/space_xs"
+            android:layout_marginStart="@dimen/space_md"
             android:layout_weight="1"
             android:text="@string/summary_title"
             android:textAppearance="@style/TextAppearance.PlayOn.Title" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/summary_save"
-            style="@style/Widget.PlayOn.IconButton"
-            android:contentDescription="@string/summary_save_route"
-            android:tooltipText="@string/summary_save_route"
+            style="@style/Widget.PlayOn.Button.Outline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/summary_save_route"
             android:visibility="gone"
             app:icon="@drawable/ic_bookmark"
-            app:iconTint="@color/ink_secondary"
             tools:visibility="visible" />
 
         <com.google.android.material.button.MaterialButton
@@ -193,6 +193,36 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Lari tersimpan tapi belum memenuhi syarat hari lari streak (≥ 1 km atau ≥ 10 menit) -->
+            <LinearLayout
+                android:id="@+id/summary_streak_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_pause_note"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_md"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_sm"
+                    android:layout_height="@dimen/icon_sm"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_flame"
+                    app:tint="@color/streak_fire" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:text="@string/summary_streak_note"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                    android:textColor="@color/ink" />
+            </LinearLayout>
+
             <!-- Pace per km -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -283,6 +313,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/summary_done"
+            style="@style/Widget.PlayOn.Button.Navy"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/summary_done" />
