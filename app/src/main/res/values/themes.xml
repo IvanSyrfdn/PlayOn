@@ -1,9 +1,63 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.PlayOn" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!--
+        Tema SEMENTARA, hanya mode terang. Warna dan ukuran diambil dari colors.xml dan dimens.xml.
+    -->
+    <style name="Base.Theme.PlayOn" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorOnPrimary">@color/on_brand</item>
+        <item name="colorPrimaryContainer">@color/brand_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
+        <item name="colorSecondary">@color/ink</item>
+        <item name="colorOnSecondary">@color/ink_inverse</item>
+        <item name="colorSecondaryContainer">@color/brand_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/ink_secondary</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_variant</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceBright">@color/surface</item>
+        <!-- Tanpa tint brand di permukaan terangkat (dialog, menu): permukaan tetap putih -->
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <!--
+            Font: Inter untuk semua teks, termasuk komponen Material bawaan. Sengaja lewat
+            textAppearance, bukan android:fontFamily di tema: fontFamily di tema menimpa font
+            dari textAppearance (judul jadi tidak bold).
+        -->
+        <item name="android:textAppearance">@style/TextAppearance.PlayOn.Body</item>
+        <item name="android:textAppearanceSmall">@style/TextAppearance.PlayOn.Body</item>
+        <item name="android:textAppearanceMedium">@style/TextAppearance.PlayOn.BodyLarge</item>
+        <item name="android:textAppearanceLarge">@style/TextAppearance.PlayOn.Title</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.PlayOn.M3.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.PlayOn.M3.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.PlayOn.M3.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.PlayOn.M3.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.PlayOn.M3.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.PlayOn.M3.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.PlayOn.M3.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.PlayOn.M3.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.PlayOn.M3.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.PlayOn.M3.LabelSmall</item>
+        <item name="materialButtonStyle">@style/Widget.PlayOn.Button</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.PlayOn.Dialog</item>
+        <item name="bottomNavigationStyle">@style/Widget.PlayOn.BottomNav</item>
     </style>
 
     <style name="Theme.PlayOn" parent="Base.Theme.PlayOn" />
+
+    <style name="ThemeOverlay.PlayOn.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/Shape.PlayOn.Large</item>
+    </style>
 </resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kerucut arah hadap. Pusat gambar = posisi pengguna, kerucut menghadap ke atas (utara). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="@dimen/map_avatar_cone_size"
+    android:height="@dimen/map_avatar_cone_size"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <path android:pathData="M33.69,30.99 L17.06,7.23 A40,40 0 0,1 62.94,7.23 L46.31,30.99 A11,11 0 0,0 33.69,30.99 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="40"
+                android:centerY="40"
+                android:gradientRadius="40"
+                android:type="radial">
+                <item android:color="@color/map_avatar_cone" android:offset="0.25" />
+                <item android:color="@color/map_avatar_cone_end" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

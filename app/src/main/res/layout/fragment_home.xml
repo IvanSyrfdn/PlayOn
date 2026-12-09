@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Beranda. P0: kartu navy "Minggu ini" (total jarak dan jumlah sesi) dan grafik jarak per hari
+    Senin sampai Minggu. Streak (P1, Task 13) masuk ke kartu navy; saran rute (P1, Task 15) di
+    bawah grafik: ketuk untuk melihat rutenya di tab Maps.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <!-- Top bar: logo kiri, foto profil kanan -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/space_md"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_md">
+
+        <include
+            layout="@layout/view_logo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <com.example.playon.ui.common.AvatarView
+            android:id="@+id/home_avatar"
+            android:layout_width="@dimen/avatar_sm"
+            android:layout_height="@dimen/avatar_sm"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/tab_profile" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Mode tamu: kosong dengan ajakan masuk -->
+        <LinearLayout
+            android:id="@+id/home_guest"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/home_guest_title"
+                android:textAppearance="@style/TextAppearance.PlayOn.Title" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:gravity="center"
+                android:text="@string/home_guest_body"
+                android:textAppearance="@style/TextAppearance.PlayOn.Body" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/home_sign_in"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:paddingStart="@dimen/space_xxl"
+                android:paddingEnd="@dimen/space_xxl"
+                android:text="@string/action_sign_in" />
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/home_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="@dimen/space_xl"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Kartu navy: minggu ini -->
+                <FrameLayout
+                    android:id="@+id/home_week_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:background="@drawable/bg_card_navy">
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/deco_track"
+                        android:translationX="@dimen/space_xxxl" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_xl">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:baselineAligned="false"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/home_this_week"
+                                    android:textAppearance="@style/TextAppearance.PlayOn.Overline"
+                                    android:textColor="@color/on_navy_secondary" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/space_xs"
+                                    android:baselineAligned="true"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/home_week_distance"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textAppearance="@style/TextAppearance.PlayOn.Number"
+                                        android:textColor="@color/ink_inverse"
+                                        android:textSize="@dimen/text_display"
+                                        tools:text="24,8" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/space_xs"
+                                        android:text="@string/record_unit_km"
+                                        android:textAppearance="@style/TextAppearance.PlayOn.Title"
+                                        android:textColor="@color/ink_inverse" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/home_week_sessions"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                                    android:textColor="@color/on_navy_secondary"
+                                    tools:text="6 sesi lari · 2:31:05" />
+                            </LinearLayout>
+
+                            <!-- Badge streak (P1) -->
+                            <LinearLayout
+                                android:id="@+id/home_streak_badge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_md"
+                                android:background="@drawable/bg_streak_badge"
+                                android:gravity="center_horizontal"
+                                android:minWidth="@dimen/streak_badge_min_width"
+                                android:orientation="vertical"
+                                android:paddingStart="@dimen/space_md"
+                                android:paddingTop="@dimen/space_sm"
+                                android:paddingEnd="@dimen/space_md"
+                                android:paddingBottom="@dimen/space_sm">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:id="@+id/home_streak_icon"
+                                        android:layout_width="@dimen/icon_md"
+                                        android:layout_height="@dimen/icon_md"
+                                        android:importantForAccessibility="no"
+                                        android:src="@drawable/ic_flame"
+                                        app:tint="@color/brand" />
+
+                                    <TextView
+                                        android:id="@+id/home_streak_count"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/space_xxs"
+                                        android:textAppearance="@style/TextAppearance.PlayOn.Number"
+                                        android:textColor="@color/ink_inverse"
+                                        android:textSize="@dimen/text_headline"
+                                        tools:text="12" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/streak_label"
+                                    android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                                    android:textColor="@color/on_navy_secondary" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/home_streak_hint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_md"
+                            android:drawablePadding="@dimen/space_xs"
+                            android:gravity="center_vertical"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                            android:textColor="@color/on_navy_secondary"
+                            tools:text="Lari paling lambat Kamis supaya streak tetap menyala" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/home_start"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_lg"
+                            android:paddingStart="@dimen/space_xl"
+                            android:paddingEnd="@dimen/space_xl"
+                            android:text="@string/activities_start"
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_play"
+                            app:iconGravity="textStart"
+                            tools:visibility="visible" />
+                    </LinearLayout>
+                </FrameLayout>
+
+                <!-- Streak putus tapi masih bisa dipulihkan -->
+                <LinearLayout
+                    android:id="@+id/home_repair"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:background="@drawable/bg_card"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_lg"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <ImageView
+                        android:layout_width="@dimen/avatar_sm"
+                        android:layout_height="@dimen/avatar_sm"
+                        android:background="@drawable/bg_circle_streak_soft"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/space_sm"
+                        android:src="@drawable/ic_flame"
+                        app:tint="@color/streak_fire" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_md"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/home_repair_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Subtitle"
+                            tools:text="Streak 12 hari padam" />
+
+                        <TextView
+                            android:id="@+id/home_repair_body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xxs"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                            android:textColor="@color/ink_secondary"
+                            tools:text="Nyalakan lagi sampai Rabu. Sisa jatah bulan ini: 1" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/home_repair_button"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_md"
+                            android:paddingStart="@dimen/space_xl"
+                            android:paddingEnd="@dimen/space_xl"
+                            android:text="@string/streak_repair_action"
+                            app:icon="@drawable/ic_flame"
+                            app:iconGravity="textStart" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Grafik jarak harian -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_lg">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/home_daily_distance"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                        <TextView
+                            android:id="@+id/home_week_range"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                            tools:text="7–13 Des" />
+                    </LinearLayout>
+
+                    <com.example.playon.ui.common.LineChartView
+                        android:id="@+id/home_chart"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/chart_height"
+                        android:layout_marginTop="@dimen/space_md" />
+                </LinearLayout>
+
+                <!-- Saran rute (P1): favorit, jaga streak, naik level -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xl"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/suggest_section"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/home_suggest_map"
+                        style="@style/Widget.PlayOn.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="0dp"
+                        android:text="@string/suggest_see_map"
+                        app:icon="@drawable/ic_chevron_right"
+                        app:iconGravity="end"
+                        app:iconSize="@dimen/icon_sm" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/home_suggest_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:paddingTop="@dimen/space_xs"
+                    android:paddingBottom="@dimen/space_xs" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+</LinearLayout>

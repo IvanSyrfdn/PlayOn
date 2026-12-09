@@ -1,3 +1,373 @@
 <resources>
     <string name="app_name">PlayOn</string>
+
+    <!-- Umum -->
+    <string name="action_back">Kembali</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_continue">Lanjut</string>
+    <string name="action_later">Nanti</string>
+    <string name="action_sign_in">Masuk</string>
+    <string name="action_cancel">Batal</string>
+    <string name="unit_minutes">mnt</string>
+    <string name="value_km">%1$s km</string>
+
+    <!-- Bottom bar -->
+    <string name="tab_home">Beranda</string>
+    <string name="tab_maps">Maps</string>
+    <string name="tab_record">Record</string>
+    <string name="tab_profile">Profil</string>
+
+    <!-- Persetujuan -->
+    <string name="consent_title">Sebelum mulai</string>
+    <string name="consent_body">PlayOn memakai beberapa data dari HP-mu untuk mencatat lari. Semuanya disimpan di HP ini saja.</string>
+    <string name="consent_location_title">Lokasi</string>
+    <string name="consent_location_body">Untuk peta, jarak, pace, dan jejak lari.</string>
+    <string name="consent_sensor_title">Sensor gerak dan kompas</string>
+    <string name="consent_sensor_body">Untuk pause otomatis, arah hadap di peta, dan ketinggian.</string>
+    <string name="consent_activity_title">Aktivitas fisik</string>
+    <string name="consent_activity_body">Untuk menghitung langkah, kalau HP-mu punya sensor langkah.</string>
+    <string name="consent_checkbox">Saya setuju</string>
+
+    <!-- Izin -->
+    <string name="perm_step">%1$d dari %2$d</string>
+    <string name="perm_allow">Izinkan</string>
+    <string name="perm_skip">Lewati</string>
+    <string name="perm_location_title">Izinkan lokasi</string>
+    <string name="perm_location_body">Pilih \"Saat aplikasi digunakan\" dan lokasi \"Akurat\". PlayOn tidak butuh lokasi sepanjang waktu.</string>
+    <string name="perm_notification_title">Izinkan notifikasi</string>
+    <string name="perm_notification_body">Waktu, jarak, dan pace tampil di notifikasi selama lari, lengkap dengan tombol Pause dan Selesai.</string>
+    <string name="perm_activity_title">Izinkan aktivitas fisik</string>
+    <string name="perm_activity_body">Dipakai untuk menghitung langkah dan cadence selama lari.</string>
+    <string name="perm_battery_title">Jangan batasi baterai</string>
+    <string name="perm_battery_body">Supaya lari tetap tercatat saat layar mati. Beberapa HP (Xiaomi, Oppo, Vivo) menghentikan aplikasi di latar belakang.</string>
+
+    <!-- Login -->
+    <string name="login_title">Masuk</string>
+    <string name="login_subtitle">Lanjutkan catatan larimu.</string>
+    <string name="login_no_account">Belum punya akun?</string>
+    <string name="login_to_register">Daftar</string>
+    <string name="register_title">Buat akun</string>
+    <string name="register_subtitle">Akun disimpan di HP ini saja.</string>
+    <string name="register_submit">Buat akun</string>
+    <string name="register_photo">Pilih foto profil (opsional)</string>
+    <string name="field_name">Nama tampilan</string>
+    <string name="field_username">Username</string>
+    <string name="field_password">Password</string>
+    <string name="field_username_helper">Huruf, angka, titik, atau garis bawah</string>
+    <string name="field_password_helper">Minimal 6 karakter</string>
+    <string name="field_username_required">Isi username.</string>
+    <string name="field_password_required">Isi password.</string>
+    <string name="auth_loading">Memproses…</string>
+    <string name="photo_failed">Foto tidak bisa dibuka. Coba foto lain.</string>
+
+    <!-- Profil -->
+    <string name="profile_change_photo">Ganti foto profil</string>
+    <string name="profile_username">@%1$s</string>
+    <string name="profile_logout">Keluar</string>
+    <string name="profile_logout_title">Keluar dari akun?</string>
+    <string name="profile_logout_body">Data larimu tetap tersimpan di HP ini dan muncul lagi saat kamu masuk.</string>
+    <string name="home_greeting">Halo, %1$s</string>
+    <string name="login_guest">Lanjut tanpa akun</string>
+
+    <!-- Mode tamu -->
+    <string name="guest_prompt_title">Masuk dulu, yuk</string>
+    <string name="guest_prompt_record">Masuk untuk merekam lari dan menyimpan hasilnya.</string>
+    <string name="guest_prompt_generic">Fitur ini butuh akun supaya datamu tersimpan.</string>
+    <string name="home_guest_title">Catat setiap larimu</string>
+    <string name="home_guest_body">Masuk untuk melihat grafik mingguan, streak, dan saran rute.</string>
+
+    <!-- Peta -->
+    <string name="map_type">Jenis peta</string>
+    <string name="map_my_location">Lokasi saya</string>
+    <string name="map_type_standard">Peta standar</string>
+    <string name="map_type_satellite">Peta satelit</string>
+    <string name="map_location_needed">Izinkan lokasi untuk melihat posisimu di peta.</string>
+    <string name="map_location_denied_title">Izin lokasi ditolak</string>
+    <string name="map_location_denied_body">Buka Pengaturan, pilih Izin, lalu izinkan Lokasi \"Saat aplikasi digunakan\".</string>
+    <string name="action_open_settings">Buka Pengaturan</string>
+    <string name="map_waiting_location">Mencari lokasimu…</string>
+    <string name="map_attribution_standard">© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors</string>
+    <string name="map_attribution_satellite">© Esri, Maxar, Earthstar Geographics</string>
+    <string name="map_load_failed">Peta gagal dimuat. Cek koneksi internet.</string>
+
+    <!-- Record -->
+    <string name="record_time">Waktu</string>
+    <string name="record_avg_pace">Pace rata-rata</string>
+    <string name="record_distance">Jarak</string>
+    <string name="record_unit_km">km</string>
+    <string name="record_unit_pace">/km</string>
+    <string name="record_start">Start</string>
+    <string name="record_pause">Pause</string>
+    <string name="record_resume">Lanjut</string>
+    <string name="record_finish">Selesai</string>
+    <string name="record_settings">Setting</string>
+    <string name="record_add_route">Rute</string>
+    <string name="record_gps_searching">Mencari GPS…</string>
+    <string name="record_gps_ready">GPS siap</string>
+    <string name="record_gps_weak">Sinyal GPS lemah</string>
+    <string name="record_gps_off">Lokasi belum diizinkan</string>
+    <string name="record_status_paused">Dijeda</string>
+    <string name="record_status_auto_paused">Pause otomatis</string>
+    <string name="record_route_selected">Rute terpilih</string>
+    <string name="record_route_summary">%1$s km</string>
+    <string name="record_route_summary_target">%1$s km · target %2$s</string>
+    <string name="record_route_remove">Hapus rute</string>
+    <string name="record_tip_tag">Saran</string>
+    <string name="record_tip_close">Tutup saran</string>
+    <string name="record_route_another">Rute lain</string>
+    <string name="record_route_loading">Membuat rute lain…</string>
+    <string name="record_weak_gps_title">Sinyal GPS masih lemah</string>
+    <string name="record_weak_gps_body">Jarak di awal lari bisa kurang tepat. Coba ke tempat terbuka, atau mulai saja sekarang.</string>
+    <string name="record_start_anyway">Mulai saja</string>
+    <string name="record_wait">Tunggu</string>
+    <string name="record_finish_title">Selesaikan lari?</string>
+    <string name="record_finish_body">%1$s km dalam %2$s.</string>
+    <string name="record_keep_running">Lanjut lari</string>
+    <string name="record_discard">Buang</string>
+    <string name="record_discard_title">Buang lari ini?</string>
+    <string name="record_discard_body">Data lari ini akan dihapus dan tidak bisa dikembalikan.</string>
+    <string name="record_saved">Lari tersimpan</string>
+    <string name="record_discarded">Lari dibuang</string>
+    <string name="record_error_location">Lokasi tidak bisa dipakai. Izinkan lokasi lalu coba lagi.</string>
+    <string name="record_error_save">Lari tidak bisa disimpan. Masuk ke akunmu dulu.</string>
+    <string name="record_no_gps_hardware">HP ini tidak punya GPS, jadi lari tidak bisa direkam.</string>
+
+    <!-- Setting Record -->
+    <string name="settings_title">Setting Record</string>
+    <string name="settings_section_run">Selama lari</string>
+    <string name="settings_section_voice">Suara dan getar</string>
+    <string name="settings_keep_screen_on">Layar tetap menyala</string>
+    <string name="settings_keep_screen_on_body">Layar tidak mati selama lari. Lebih boros baterai.</string>
+    <string name="settings_auto_pause">Auto-pause</string>
+    <string name="settings_auto_pause_body">Berhenti mencatat saat kamu diam, lanjut lagi saat bergerak.</string>
+    <string name="settings_auto_pause_delay">Pause setelah diam selama</string>
+    <string name="settings_seconds">%1$d detik</string>
+    <string name="settings_count_steps">Hitung langkah</string>
+    <string name="settings_count_steps_body">Langkah dan cadence dari sensor langkah HP.</string>
+    <string name="settings_steps_denied">Izin aktivitas fisik ditolak, jadi langkah tidak dihitung.</string>
+    <string name="settings_audio_cues">Audio cue</string>
+    <string name="settings_audio_cues_body">Suara saat mulai, pause, dan selesai.</string>
+    <string name="settings_voice_coach">Coach suara</string>
+    <string name="settings_voice_coach_body">Pace tiap km, dan peringatan kalau pace melenceng dari target.</string>
+    <string name="settings_off_route">Peringatan keluar rute</string>
+    <string name="settings_off_route_body">Suara dan getar saat kamu menjauh dari rute.</string>
+
+    <!-- Notifikasi lari -->
+    <string name="notif_channel_run">Lari berjalan</string>
+    <string name="notif_channel_reminder">Pengingat lari</string>
+    <string name="notif_run_starting">Memulai lari</string>
+    <string name="notif_run_waiting_gps">Menunggu GPS…</string>
+    <string name="notif_run_running">Sedang lari</string>
+    <string name="notif_run_paused">Lari dijeda</string>
+    <string name="notif_run_auto_paused">Pause otomatis</string>
+    <string name="notif_run_stats">%1$s · %2$s km · %3$s /km</string>
+    <string name="notif_reminder_title">Masih lari?</string>
+    <string name="notif_reminder_body">Sudah 2 menit dijeda. Selesaikan sesi?</string>
+
+    <!-- Pilih Rute -->
+    <string name="picker_title">Pilih Rute</string>
+    <string name="picker_new_loop">Rute loop baru</string>
+    <string name="picker_new_loop_body">Mulai dan selesai di posisimu sekarang.</string>
+    <string name="picker_distance">Jarak</string>
+    <string name="picker_distance_helper">0,5–42,2 km</string>
+    <string name="picker_time">Waktu</string>
+    <string name="picker_time_helper">Opsional</string>
+    <string name="picker_target_pace">Target pace</string>
+    <string name="picker_pace_none">Tanpa target</string>
+    <string name="picker_pace_value">%1$s /km</string>
+    <string name="picker_generate">Buat rute loop</string>
+    <string name="picker_generating">Membuat rute…</string>
+    <string name="picker_distance_required">Isi target jarak, misalnya 5.</string>
+    <string name="picker_time_check">Cek target waktu</string>
+    <string name="picker_time_invalid">Isi waktu dalam menit, misalnya 30.</string>
+    <string name="picker_need_location">Izinkan lokasi dulu supaya rute dibuat dari posisimu.</string>
+    <string name="picker_waiting_location">Posisimu belum ketemu. Tunggu sebentar, lalu coba lagi.</string>
+
+    <!-- Kegagalan membuat rute -->
+    <string name="route_error_no_key">Layanan rute belum diatur di aplikasi ini. Lari bebas tetap bisa.</string>
+    <string name="route_error_offline">Tidak ada internet. Rute butuh koneksi, tapi lari bebas tetap bisa.</string>
+    <string name="route_error_quota">Layanan rute sedang menolak permintaan, mungkin kuota hari ini habis. Coba lagi nanti.</string>
+    <string name="route_error_rate_limit">Terlalu banyak permintaan rute. Tunggu satu menit, lalu coba lagi.</string>
+    <string name="route_error_not_found">Tidak ada jalan yang cocok di sekitarmu. Coba jarak lain.</string>
+    <string name="route_error_failed">Rute gagal dibuat. Coba lagi.</string>
+
+    <!-- Judul lari -->
+    <string name="run_title_morning">Lari Pagi</string>
+    <string name="run_title_midday">Lari Siang</string>
+    <string name="run_title_afternoon">Lari Sore</string>
+    <string name="run_title_night">Lari Malam</string>
+
+    <!-- Summary -->
+    <string name="summary_title">Ringkasan</string>
+    <string name="summary_with_route">Dengan rute</string>
+    <string name="summary_distance">Jarak (km)</string>
+    <string name="summary_distance_short">Jarak</string>
+    <string name="summary_time">Waktu</string>
+    <string name="summary_pace">Pace (/km)</string>
+    <string name="summary_pace_short">Pace</string>
+    <string name="summary_steps">Langkah</string>
+    <string name="summary_elev">Elevation gain</string>
+    <string name="summary_elev_value">+%1$s m</string>
+    <string name="summary_target_pace">Target pace</string>
+    <string name="summary_splits">Pace per km</string>
+    <string name="summary_splits_unit">/km</string>
+    <string name="summary_split_km">Km %1$d</string>
+    <string name="summary_splits_empty">Pace per km muncul setelah lari minimal 1 km.</string>
+    <string name="summary_done">Selesai</string>
+    <string name="summary_delete">Hapus lari</string>
+    <string name="summary_delete_title">Hapus lari ini?</string>
+    <string name="summary_delete_body">Jejak dan statistiknya ikut terhapus dan tidak bisa dikembalikan.</string>
+    <string name="summary_deleted">Lari dihapus</string>
+    <string name="summary_eval_title">Evaluasi sesi</string>
+    <string name="summary_eval_loading">Menyusun evaluasi…</string>
+    <string name="summary_not_found">Lari ini tidak ditemukan.</string>
+
+    <!-- Activities -->
+    <string name="activities_title">Activities</string>
+    <string name="activities_empty_title">Belum ada lari</string>
+    <string name="activities_empty_body">Lari pertamamu akan muncul di sini.</string>
+    <string name="activities_start">Mulai lari</string>
+    <string name="activities_tag_route">Rute</string>
+    <string name="activities_item_description">%1$s, %2$s. %3$s km dalam %4$s</string>
+
+    <!-- Beranda -->
+    <string name="home_this_week">Minggu ini</string>
+    <string name="home_daily_distance">Jarak harian</string>
+    <string name="home_empty_week">Belum ada lari minggu ini</string>
+    <plurals name="home_sessions">
+        <item quantity="one">%1$d sesi lari · %2$s</item>
+        <item quantity="other">%1$d sesi lari · %2$s</item>
+    </plurals>
+    <string-array name="weekday_short">
+        <item>Sen</item>
+        <item>Sel</item>
+        <item>Rab</item>
+        <item>Kam</item>
+        <item>Jum</item>
+        <item>Sab</item>
+        <item>Min</item>
+    </string-array>
+
+    <!-- Profil: statistik -->
+    <string name="profile_elev">Elevasi (m)</string>
+    <string name="profile_activities_none">Belum ada lari</string>
+    <plurals name="profile_activities_count">
+        <item quantity="one">%1$d lari tercatat</item>
+        <item quantity="other">%1$d lari tercatat</item>
+    </plurals>
+
+    <!-- Streak (Task 13) -->
+    <string name="streak_label">Hari streak</string>
+    <string name="streak_hint_start">Lari minimal 1 km atau 10 menit untuk memulai streak</string>
+    <string name="streak_hint_today">Lari hari ini supaya streak tidak padam</string>
+    <string name="streak_hint_until">Lari paling lambat %1$s supaya streak tetap menyala</string>
+    <string name="streak_hint_done">Sudah lari hari ini. Lari lagi paling lambat %1$s</string>
+    <string name="streak_day_tomorrow">besok</string>
+    <string name="streak_day_today">hari ini</string>
+    <string name="streak_repair_title">Streak %1$d hari padam</string>
+    <string name="streak_repair_body">Nyalakan lagi paling lambat %1$s. Sisa jatah bulan ini: %2$d</string>
+    <string name="streak_repair_empty">Jatah pemulihan bulan ini sudah habis. Lari lagi untuk memulai streak baru.</string>
+    <string name="streak_repair_action">Nyalakan lagi</string>
+    <string name="streak_repair_confirm_title">Nyalakan lagi streak?</string>
+    <string name="streak_repair_confirm_body">%1$s dianggap hari aman, jadi streak %2$d hari tetap menyala. Angkanya tidak bertambah. Sisa jatah setelah ini: %3$d.</string>
+    <string name="streak_repaired">Streak menyala lagi</string>
+    <string name="streak_title">Kalender Streak</string>
+    <string name="streak_summary">%1$d hari streak · Jatah pemulihan: %2$d</string>
+    <string name="streak_legend_run">Lari</string>
+    <string name="streak_legend_rest">Rest aman</string>
+    <string name="streak_legend_repaired">Dipulihkan</string>
+    <string name="profile_this_month">BULAN INI</string>
+    <string name="profile_month_distance">Jarak Harian</string>
+    <string name="profile_month_summary">%1$s km · %2$s</string>
+
+    <!-- Tab Maps (Task 14) -->
+    <string name="maps_search_hint">Coba: 5 km dalam 30 menit</string>
+    <string name="maps_search_clear">Hapus teks pencarian</string>
+    <string name="maps_search_go">Cari</string>
+    <string name="maps_history">History</string>
+    <string name="maps_saved_title">Saved</string>
+    <string name="maps_history_empty">Belum ada riwayat lari. Rute yang kamu lari akan muncul di sini.</string>
+    <string name="maps_saved_empty">Belum ada rute tersimpan. Pilih rute dari History, lalu tekan Simpan.</string>
+    <string name="maps_query_make">Tekan panah untuk membuat rute %1$s</string>
+    <string name="maps_query_ai">Tekan panah untuk mencari rute sesuai permintaanmu</string>
+    <string name="ai_error_quota">Kuota AI hari ini habis. Tulis jaraknya langsung, misalnya "5 km dalam 30 menit".</string>
+    <string name="ai_error_offline">Tidak ada internet. Tulis jaraknya langsung, misalnya "5 km dalam 30 menit".</string>
+    <string name="maps_query_unknown">Belum paham maksudnya. Coba tulis jarak, misalnya "5 km dalam 30 menit".</string>
+    <string name="maps_tag_history">Riwayat</string>
+    <string name="maps_tag_saved">Tersimpan</string>
+    <string name="maps_tag_new">Rute baru</string>
+    <string name="maps_new_title">Loop %1$s km</string>
+    <string name="maps_stat_distance">Jarak</string>
+    <string name="maps_stat_estimate">Estimasi</string>
+    <string name="maps_stat_target_pace">Target pace</string>
+    <string name="maps_stat_your_pace">Pace kamu</string>
+    <string name="maps_start_run">Mulai Lari</string>
+    <string name="maps_save">Simpan</string>
+    <string name="maps_saved_state">Tersimpan</string>
+    <string name="maps_saved">Rute disimpan ke Saved</string>
+    <string name="maps_unsaved">Rute dihapus dari Saved</string>
+    <string name="maps_no_track">Jejak lari ini tidak cukup untuk ditampilkan.</string>
+    <string name="maps_name_title">Simpan rute</string>
+    <string name="maps_name_hint">Nama rute</string>
+    <string name="maps_name_required">Beri nama rute dulu.</string>
+    <string name="maps_unsave_title">Hapus dari Saved?</string>
+    <string name="maps_unsave_body">Rute "%1$s" tidak lagi muncul di Saved. Riwayat larimu tetap ada.</string>
+    <string name="maps_unsave_action">Hapus</string>
+    <string name="maps_item_subtitle">%1$s km · %2$s</string>
+    <string name="guest_prompt_maps">Masuk untuk mencari rute, melihat riwayat, dan menyimpan rute favorit.</string>
+    <string name="summary_save_route">Simpan rute</string>
+    <string name="summary_unsave_route">Hapus dari Saved</string>
+    <string name="picker_saved">RUTE TERSIMPAN</string>
+
+    <!-- Coach suara (Task 16). Dibacakan TextToSpeech, jadi tanpa singkatan. -->
+    <string name="coach_start">Lari dimulai. Semangat!</string>
+    <string name="coach_pause">Lari dijeda.</string>
+    <string name="coach_auto_pause">Dijeda otomatis.</string>
+    <string name="coach_resume">Lari dilanjutkan.</string>
+    <string name="coach_finish">Lari selesai. Jarak %1$s kilometer, waktu %2$s.</string>
+    <string name="coach_km">Kilometer %1$d. Waktu %2$s. Kilometer terakhir %3$s.</string>
+    <string name="coach_pace_slow">Pace rata-rata %1$s lebih lambat dari target.</string>
+    <string name="coach_pace_fast">Pace rata-rata %1$s lebih cepat dari target.</string>
+    <string name="coach_off_route">Kamu keluar dari rute.</string>
+    <string name="coach_still_off_route">Masih di luar rute. Kembali ke garis di peta.</string>
+    <string name="coach_back_on_route">Kembali di rute.</string>
+    <string name="coach_hours">%1$d jam</string>
+    <string name="coach_minutes">%1$d menit</string>
+    <string name="coach_seconds">%1$d detik</string>
+    <string name="record_off_route">Keluar rute</string>
+
+    <!-- Pemulihan sesi (Task 17) -->
+    <string name="recover_title">Lari belum selesai</string>
+    <string name="recover_body">Lari pada %1$s terhenti karena aplikasi ditutup sistem. Jarak yang sudah terekam: %2$s km.</string>
+    <string name="recover_continue">Lanjutkan</string>
+    <string name="recover_finish">Simpan</string>
+    <string name="recover_discard">Buang</string>
+    <string name="recover_discard_title">Buang lari ini?</string>
+    <string name="recover_discard_body">Data lari yang sudah terekam akan dihapus.</string>
+    <string name="recover_failed">Lari tidak bisa dilanjutkan.</string>
+    <string name="recover_empty">Tidak ada data lari yang sempat tersimpan.</string>
+    <string name="recover_need_location">Izinkan lokasi dulu untuk melanjutkan lari.</string>
+    <string name="nav_in_meters">Dalam %1$d meter, %2$s</string>
+    <string name="settings_voice_nav">Navigasi suara</string>
+    <string name="settings_voice_nav_body">Arah belokan dibacakan 100 m dan 20 m sebelumnya. Hanya untuk rute baru dari Pilih Rute atau Maps.</string>
+
+    <!-- Saran rute (Task 15) -->
+    <string name="suggest_section">Saran rute</string>
+    <string name="suggest_see_map">Lihat peta</string>
+    <string name="suggest_tag_favorite">Rute favorit</string>
+    <string name="suggest_tag_streak">Jaga streak</string>
+    <string name="suggest_tag_level">Naik level</string>
+    <string name="suggest_title_favorite">Rute favoritmu</string>
+    <string name="suggest_title_streak">Loop santai</string>
+    <string name="suggest_title_level">Loop tantangan</string>
+    <string name="suggest_uses">%1$dx dipakai</string>
+    <string name="suggest_easy">Ringan</string>
+    <string name="suggest_level_up" formatted="false">+20% jarak</string>
+    <string name="suggest_subtitle">%1$s km · %2$s · %3$s</string>
+    <string name="suggest_subtitle_loading">%1$s km · Membuat rute…</string>
+    <string name="suggest_minutes">%1$d mnt</string>
+    <string name="suggest_hours">%1$d j %2$d mnt</string>
+    <string name="suggest_pick">Pilih</string>
+    <string name="picker_suggest">SARAN RUTE</string>
+    <string name="picker_searching">Mencari rute yang cocok…</string>
 </resources>

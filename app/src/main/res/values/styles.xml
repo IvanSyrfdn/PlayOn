@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gaya komponen dan teks. Hanya memakai token dari colors.xml dan dimens.xml. -->
+<resources>
+    <!-- Bentuk -->
+    <style name="Shape.PlayOn.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_md</item>
+    </style>
+    <style name="Shape.PlayOn.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_lg</item>
+    </style>
+    <style name="Shape.PlayOn.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Teks. Inter untuk semua teks, JetBrains Mono untuk chip angka kecil. -->
+    <style name="TextAppearance.PlayOn.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <style name="TextAppearance.PlayOn.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">@dimen/text_headline</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+    <style name="TextAppearance.PlayOn.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <!-- Judul kecil, misalnya judul kartu dan item daftar -->
+    <style name="TextAppearance.PlayOn.Subtitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">@dimen/text_body_lg</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_body_lg</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.Caption" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/ink_tertiary</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <!-- Tulisan "PlayOn" di samping tanda logo -->
+    <style name="TextAppearance.PlayOn.Wordmark" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">@dimen/text_wordmark</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <!-- Label kecil berhuruf kapital di atas angka, misalnya "MINGGU INI" -->
+    <style name="TextAppearance.PlayOn.Overline" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <!-- Angka statistik: lebar digit sama supaya angka tidak "goyang" saat berubah -->
+    <style name="TextAppearance.PlayOn.Number" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">@dimen/text_headline</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+    <!-- Angka di chip kecil (grafik, peta). Monospace supaya rapi. -->
+    <style name="TextAppearance.PlayOn.Mono" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">@dimen/text_chip</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!--
+        Pengganti peran teks Material3 di tema, supaya komponen bawaan (dialog, field, tombol,
+        bottom bar) ikut memakai Inter.
+    -->
+    <style name="TextAppearance.PlayOn.M3.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+    </style>
+    <style name="TextAppearance.PlayOn.M3.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+    </style>
+    <style name="TextAppearance.PlayOn.M3.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.M3.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.M3.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.M3.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.M3.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.M3.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.M3.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.M3.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+
+    <!-- Label bottom bar: aktif lebih tebal -->
+    <style name="TextAppearance.PlayOn.NavLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.PlayOn.NavLabel.Active">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+    </style>
+
+    <!-- Chip angka kecil: navy dengan teks putih, misalnya "7,0 km" di grafik atau "5,15 km" di rute -->
+    <style name="Widget.PlayOn.ValueChip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_chip_value</item>
+        <item name="android:paddingStart">@dimen/space_sm</item>
+        <item name="android:paddingEnd">@dimen/space_sm</item>
+        <item name="android:paddingTop">@dimen/space_xxs</item>
+        <item name="android:paddingBottom">@dimen/space_xxs</item>
+        <item name="android:textAppearance">@style/TextAppearance.PlayOn.Mono</item>
+        <item name="android:textColor">@color/ink_inverse</item>
+    </style>
+    <!-- Tag kecil berwarna, misalnya "RUTE TERPILIH". Warna latar dan teks bisa diganti per tag. -->
+    <style name="Widget.PlayOn.Tag" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_chip_tag</item>
+        <item name="android:backgroundTint">@color/brand_soft</item>
+        <item name="android:paddingStart">@dimen/space_sm</item>
+        <item name="android:paddingEnd">@dimen/space_sm</item>
+        <item name="android:paddingTop">@dimen/space_xxs</item>
+        <item name="android:paddingBottom">@dimen/space_xxs</item>
+        <item name="android:textAppearance">@style/TextAppearance.PlayOn.Mono</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/brand</item>
+    </style>
+
+    <!-- Tombol -->
+    <style name="Widget.PlayOn.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textSize">@dimen/text_body_lg</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="shapeAppearance">@style/Shape.PlayOn.Pill</item>
+    </style>
+    <style name="Widget.PlayOn.Button.Secondary" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textSize">@dimen/text_body_lg</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/surface_variant</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="shapeAppearance">@style/Shape.PlayOn.Pill</item>
+    </style>
+    <style name="Widget.PlayOn.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+    </style>
+
+    <!-- Tombol bulat kecil di atas peta -->
+    <style name="Widget.PlayOn.MapButton" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="android:layout_width">@dimen/map_button</item>
+        <item name="android:layout_height">@dimen/map_button</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="backgroundTint">@color/surface</item>
+        <item name="iconTint">@color/ink</item>
+        <item name="iconSize">@dimen/icon_md</item>
+        <item name="strokeColor">@color/outline</item>
+        <item name="strokeWidth">@dimen/stroke_thin</item>
+        <item name="shapeAppearance">@style/Shape.PlayOn.Medium</item>
+    </style>
+
+    <!-- Tombol ikon datar (kembali, tutup) di layar biasa -->
+    <style name="Widget.PlayOn.IconButton" parent="Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">@dimen/touch_target</item>
+        <item name="android:layout_height">@dimen/touch_target</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="iconTint">@color/ink</item>
+        <item name="iconSize">@dimen/icon_md</item>
+    </style>
+
+
+    <!-- Tombol bulat ikon di layar Record (Setting, Rute) -->
+    <style name="Widget.PlayOn.RoundButton" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
+        <item name="android:layout_width">@dimen/record_round_button</item>
+        <item name="android:layout_height">@dimen/record_round_button</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="backgroundTint">@color/surface_variant</item>
+        <item name="iconTint">@color/ink</item>
+        <item name="iconSize">@dimen/icon_md</item>
+        <item name="shapeAppearance">@style/Shape.PlayOn.Pill</item>
+    </style>
+
+    <!-- Chip status di atas peta: putih berbentuk pil dengan ikon kecil -->
+    <style name="Widget.PlayOn.StatusChip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_status_chip</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/space_md</item>
+        <item name="android:paddingEnd">@dimen/space_md</item>
+        <item name="android:paddingTop">@dimen/space_xs</item>
+        <item name="android:paddingBottom">@dimen/space_xs</item>
+        <item name="android:drawablePadding">@dimen/space_xs</item>
+        <item name="android:textAppearance">@style/TextAppearance.PlayOn.Overline</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:minHeight">@dimen/space_xxl</item>
+    </style>
+
+    <!-- Baris setting: judul, keterangan, dan switch -->
+    <style name="Widget.PlayOn.SettingRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:paddingStart">@dimen/space_lg</item>
+        <item name="android:paddingEnd">@dimen/space_md</item>
+        <item name="android:paddingTop">@dimen/space_md</item>
+        <item name="android:paddingBottom">@dimen/space_md</item>
+    </style>
+
+    <!-- Pilihan bersegmen, misalnya ambang auto-pause 5/10/30 detik -->
+    <style name="Widget.PlayOn.SegmentButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="backgroundTint">@color/segment_bg</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="strokeColor">@color/segment_stroke</item>
+        <item name="strokeWidth">@dimen/stroke_thin</item>
+    </style>
+
+    <!-- Field input -->
+    <style name="Widget.PlayOn.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
+        <item name="boxStrokeColor">@color/ink</item>
+        <item name="hintTextColor">@color/ink_secondary</item>
+    </style>
+
+    <!-- Bottom bar -->
+    <style name="Widget.PlayOn.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="itemIconTint">@color/bottom_nav_item</item>
+        <item name="itemTextColor">@color/bottom_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.PlayOn.BottomNav.Indicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.PlayOn.NavLabel</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.PlayOn.NavLabel.Active</item>
+        <item name="itemTextAppearanceActiveBoldEnabled">false</item>
+        <item name="elevation">0dp</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+    <style name="Widget.PlayOn.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
+    </style>
+
+    <!-- Tombol teks putih di atas peta (History, Saved) -->
+    <style name="Widget.PlayOn.MapChip" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/map_chip_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_md</item>
+        <item name="android:paddingEnd">@dimen/space_lg</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="backgroundTint">@color/surface</item>
+        <item name="iconTint">@color/ink</item>
+        <item name="iconSize">@dimen/icon_sm</item>
+        <item name="iconPadding">@dimen/space_xs</item>
+        <item name="strokeColor">@color/outline</item>
+        <item name="strokeWidth">@dimen/stroke_thin</item>
+        <item name="shapeAppearance">@style/Shape.PlayOn.Medium</item>
+    </style>
+</resources>

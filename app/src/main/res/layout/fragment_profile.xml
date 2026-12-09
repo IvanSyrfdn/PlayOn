@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <!-- Kepala profil -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/profile_photo"
+                android:layout_width="@dimen/avatar_lg"
+                android:layout_height="@dimen/avatar_lg"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/profile_change_photo">
+
+                <com.example.playon.ui.common.AvatarView
+                    android:id="@+id/profile_avatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no" />
+
+                <ImageView
+                    android:layout_width="@dimen/avatar_sm"
+                    android:layout_height="@dimen/avatar_sm"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/bg_circle_brand_soft"
+                    android:importantForAccessibility="no"
+                    android:padding="@dimen/space_sm"
+                    android:src="@drawable/ic_camera"
+                    app:tint="@color/brand" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_lg"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/profile_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Title" />
+
+                <TextView
+                    android:id="@+id/profile_username"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xxs"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Body" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Statistik minggu ini -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:layout_marginBottom="@dimen/space_sm"
+            android:text="@string/home_this_week"
+            android:textAppearance="@style/TextAppearance.PlayOn.Overline" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="@dimen/space_lg"
+            android:paddingBottom="@dimen/space_lg">
+
+            <include
+                android:id="@+id/profile_stat_distance"
+                layout="@layout/view_stat" />
+
+            <View
+                android:layout_width="@dimen/stroke_thin"
+                android:layout_height="@dimen/stat_divider_height"
+                android:background="@color/outline" />
+
+            <include
+                android:id="@+id/profile_stat_time"
+                layout="@layout/view_stat" />
+
+            <View
+                android:layout_width="@dimen/stroke_thin"
+                android:layout_height="@dimen/stat_divider_height"
+                android:background="@color/outline" />
+
+            <include
+                android:id="@+id/profile_stat_elev"
+                layout="@layout/view_stat" />
+        </LinearLayout>
+
+        <!-- Activities -->
+        <LinearLayout
+            android:id="@+id/profile_activities"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:background="@drawable/bg_card"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/touch_target"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/space_lg"
+            android:paddingTop="@dimen/space_md"
+            android:paddingEnd="@dimen/space_md"
+            android:paddingBottom="@dimen/space_md">
+
+            <ImageView
+                android:layout_width="@dimen/avatar_sm"
+                android:layout_height="@dimen/avatar_sm"
+                android:background="@drawable/bg_circle_brand_soft"
+                android:importantForAccessibility="no"
+                android:padding="@dimen/space_sm"
+                android:src="@drawable/ic_history"
+                app:tint="@color/brand" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/activities_title"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                <TextView
+                    android:id="@+id/profile_activities_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                    android:textColor="@color/ink_secondary" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="@dimen/icon_md"
+                android:layout_height="@dimen/icon_md"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron_right"
+                app:tint="@color/ink_tertiary" />
+        </LinearLayout>
+
+        <!-- Bulan ini: grafik jarak harian dan kalender streak (P1) -->
+        <TextView
+            android:id="@+id/profile_month_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:layout_marginBottom="@dimen/space_sm"
+            android:text="@string/profile_this_month"
+            android:textAppearance="@style/TextAppearance.PlayOn.Overline" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/space_lg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/profile_month_distance"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                <TextView
+                    android:id="@+id/profile_month_total"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                    tools:text="42,5 km · 4:12:30" />
+            </LinearLayout>
+
+            <com.example.playon.ui.common.LineChartView
+                android:id="@+id/profile_month_chart"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/chart_height"
+                android:layout_marginTop="@dimen/space_md" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/profile_streak_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/space_lg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_md"
+                    android:layout_height="@dimen/icon_md"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_flame"
+                    app:tint="@color/brand" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/streak_title"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                    <TextView
+                        android:id="@+id/profile_streak_summary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                        android:textColor="@color/ink_secondary"
+                        tools:text="12 hari streak · Jatah pemulihan: 1" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.example.playon.ui.common.StreakCalendarView
+                android:id="@+id/profile_calendar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/profile_legend_run"
+                    layout="@layout/view_legend_item" />
+
+                <include
+                    android:id="@+id/profile_legend_rest"
+                    layout="@layout/view_legend_item" />
+
+                <include
+                    android:id="@+id/profile_legend_repaired"
+                    layout="@layout/view_legend_item" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/profile_logout"
+            style="@style/Widget.PlayOn.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xxxl"
+            android:text="@string/profile_logout"
+            app:icon="@drawable/ic_logout"
+            app:iconGravity="textStart"
+            app:iconTint="@color/ink" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

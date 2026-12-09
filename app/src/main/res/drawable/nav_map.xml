@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon bottom bar: terisi saat aktif, garis saat tidak aktif -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_map" android:state_checked="true" />
+    <item android:drawable="@drawable/ic_map_outline" />
+</selector>

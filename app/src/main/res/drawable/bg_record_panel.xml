@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel bawah layar Record: putih, sudut atas membulat, garis tipis di atas. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/outline" />
+            <corners
+                android:topLeftRadius="@dimen/radius_lg"
+                android:topRightRadius="@dimen/radius_lg" />
+        </shape>
+    </item>
+    <item android:top="@dimen/stroke_thin">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface" />
+            <corners
+                android:topLeftRadius="@dimen/radius_lg"
+                android:topRightRadius="@dimen/radius_lg" />
+        </shape>
+    </item>
+</layer-list>

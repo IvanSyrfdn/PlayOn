@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Satu item legenda: titik warna + label. Isi diatur lewat include. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/space_lg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <View
+        android:id="@+id/legend_dot"
+        android:layout_width="@dimen/legend_dot"
+        android:layout_height="@dimen/legend_dot" />
+
+    <TextView
+        android:id="@+id/legend_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_xs"
+        android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+        android:textColor="@color/ink_secondary" />
+</LinearLayout>

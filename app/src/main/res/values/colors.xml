@@ -1,5 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Token warna. Palet diambil dari referensi desain (docs/design/referensi). Semua layout wajib
+    memakai warna dari sini, bukan kode hex langsung, supaya desain final cukup diganti di file ini.
+-->
 <resources>
+    <!-- Brand -->
+    <color name="brand">#FFEE005A</color>
+    <color name="brand_pressed">#FFC4004A</color>
+    <color name="brand_soft">#FFFFEAF2</color>
+    <color name="on_brand">#FFFFFFFF</color>
+
+    <!-- Teks -->
+    <color name="ink">#FF012641</color>
+    <color name="ink_secondary">#FF546D82</color>
+    <color name="ink_tertiary">#FF8CA3B8</color>
+    <color name="ink_inverse">#FFFFFFFF</color>
+
+    <!-- Permukaan -->
+    <color name="background">#FFF3F6FA</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="surface_variant">#FFE8EEF5</color>
+    <color name="outline">#FFDCE4EE</color>
+    <color name="scrim">#66012641</color>
+
+    <!-- Status -->
+    <color name="success">#FF1F9D55</color>
+    <color name="warning">#FFE86A17</color>
+    <color name="error">#FFD92D20</color>
+
+    <!-- Peta -->
+    <color name="map_route">#FFEE005A</color>
+    <color name="map_route_glow">#66EE005A</color>
+    <color name="map_track">#FF012641</color>
+    <color name="map_avatar">#FF012641</color>
+    <color name="map_avatar_cone">#99546D82</color>
+    <color name="map_avatar_cone_end">#00546D82</color>
+    <color name="map_avatar_ring">#FFFFFFFF</color>
+    <color name="map_attribution_bg">#B3FFFFFF</color>
+
+    <!-- Kartu navy -->
+    <color name="on_navy_secondary">#B3FFFFFF</color>
+    <color name="deco_track">#1FFFFFFF</color>
+    <color name="navy_inset">#FF143552</color>
+    <color name="navy_inset_outline">#26FFFFFF</color>
+
+    <!-- Streak -->
+    <color name="streak_fire">#FFE86A17</color>
+    <color name="streak_soft">#FFFFEDD9</color>
+
+    <!-- Avatar inisial -->
+    <color name="avatar_bg">#FFFFFFFF</color>
+    <color name="avatar_text">#FF012641</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

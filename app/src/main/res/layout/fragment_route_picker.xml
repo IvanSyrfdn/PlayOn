@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pilih Rute (dari tombol Rute di Record). P0: form target jarak (wajib) dan waktu (opsional),
+    lalu ORS membuat rute loop dari posisi pengguna. AI search, saran, dan rute tersimpan (P1)
+    ditambahkan di bawah kartu ini.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_xs"
+        android:paddingTop="@dimen/space_sm"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_sm">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/picker_back"
+            style="@style/Widget.PlayOn.IconButton"
+            android:contentDescription="@string/action_back"
+            app:icon="@drawable/ic_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xs"
+            android:text="@string/picker_title"
+            android:textAppearance="@style/TextAppearance.PlayOn.Title" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xxl">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/space_lg">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/picker_new_loop"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xxs"
+                    android:text="@string/picker_new_loop_body"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Body" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/picker_distance_layout"
+                        style="@style/Widget.PlayOn.TextField"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_sm"
+                        android:layout_weight="1"
+                        android:hint="@string/picker_distance"
+                        app:helperText="@string/picker_distance_helper"
+                        app:suffixText="@string/record_unit_km">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/picker_distance"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:digits="0123456789.,"
+                            android:imeOptions="actionNext"
+                            android:inputType="numberDecimal"
+                            android:maxLength="5"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/picker_time_layout"
+                        style="@style/Widget.PlayOn.TextField"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_sm"
+                        android:layout_weight="1"
+                        android:hint="@string/picker_time"
+                        app:helperText="@string/picker_time_helper"
+                        app:suffixText="@string/unit_minutes">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/picker_time"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionDone"
+                            android:inputType="number"
+                            android:maxLength="3"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:background="@drawable/bg_inset"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/touch_target"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/space_md"
+                    android:paddingEnd="@dimen/space_md">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/picker_target_pace"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Body" />
+
+                    <TextView
+                        android:id="@+id/picker_pace"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Subtitle"
+                        android:fontFeatureSettings="tnum"
+                        tools:text="6:00 /km" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/picker_warning"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                    android:textColor="@color/warning"
+                    android:visibility="gone"
+                    tools:text="Pace 3:10 per km setara atlet elite."
+                    tools:visibility="visible" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/picker_generate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:text="@string/picker_generate"
+                    app:icon="@drawable/ic_route"
+                    app:iconGravity="textStart" />
+
+                <TextView
+                    android:id="@+id/picker_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:gravity="center_horizontal"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                    android:textColor="@color/error"
+                    android:visibility="gone"
+                    tools:text="Tidak ada internet. Rute butuh koneksi; lari bebas tetap bisa."
+                    tools:visibility="visible" />
+            </LinearLayout>
+
+            <!-- AI search (P1): kalimat bebas mengisi form lalu membuat rute -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_search_bar"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_md"
+                android:paddingTop="@dimen/space_xs"
+                android:paddingEnd="@dimen/space_xs"
+                android:paddingBottom="@dimen/space_xs">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_md"
+                    android:layout_height="@dimen/icon_md"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/ink" />
+
+                <EditText
+                    android:id="@+id/picker_search"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:autofillHints=""
+                    android:background="@null"
+                    android:hint="@string/maps_search_hint"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:minHeight="@dimen/touch_target"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                    android:textColor="@color/ink"
+                    android:textColorHint="@color/ink_tertiary" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/picker_search_go"
+                    style="@style/Widget.Material3.Button.IconButton.Filled"
+                    android:layout_width="@dimen/search_button"
+                    android:layout_height="@dimen/search_button"
+                    android:layout_marginStart="@dimen/space_xs"
+                    android:contentDescription="@string/maps_search_go"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    app:backgroundTint="@color/ink"
+                    app:icon="@drawable/ic_arrow_forward"
+                    app:iconSize="@dimen/icon_md"
+                    app:iconTint="@color/on_brand"
+                    app:shapeAppearance="@style/Shape.PlayOn.Medium" />
+            </LinearLayout>
+
+            <!-- Saran rute (P1): favorit, jaga streak, naik level -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:layout_marginBottom="@dimen/space_sm"
+                android:text="@string/picker_suggest"
+                android:textAppearance="@style/TextAppearance.PlayOn.Overline" />
+
+            <LinearLayout
+                android:id="@+id/picker_suggest_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/space_xs"
+                android:paddingBottom="@dimen/space_xs" />
+
+            <!-- Rute tersimpan (P1): daftar tanpa peta -->
+            <TextView
+                android:id="@+id/picker_saved_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:layout_marginBottom="@dimen/space_sm"
+                android:text="@string/picker_saved"
+                android:textAppearance="@style/TextAppearance.PlayOn.Overline"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/picker_saved_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/space_xs"
+                android:paddingBottom="@dimen/space_xs"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

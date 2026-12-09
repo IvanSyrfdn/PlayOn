@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Summary satu lari (setelah Selesai, atau dari Activities). Peta jejak, angka utama, langkah
+    dan elevation gain, lalu pace per km. Ringkasan AI dan simpan rute (P1) menyusul.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_xs"
+        android:paddingTop="@dimen/space_sm"
+        android:paddingEnd="@dimen/space_xs"
+        android:paddingBottom="@dimen/space_sm">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/summary_back"
+            style="@style/Widget.PlayOn.IconButton"
+            android:contentDescription="@string/action_back"
+            app:icon="@drawable/ic_back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xs"
+            android:layout_weight="1"
+            android:text="@string/summary_title"
+            android:textAppearance="@style/TextAppearance.PlayOn.Title" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/summary_save"
+            style="@style/Widget.PlayOn.IconButton"
+            android:contentDescription="@string/summary_save_route"
+            android:tooltipText="@string/summary_save_route"
+            android:visibility="gone"
+            app:icon="@drawable/ic_bookmark"
+            app:iconTint="@color/ink_secondary"
+            tools:visibility="visible" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/summary_delete"
+            style="@style/Widget.PlayOn.IconButton"
+            android:contentDescription="@string/summary_delete"
+            android:tooltipText="@string/summary_delete"
+            app:icon="@drawable/ic_delete"
+            app:iconTint="@color/ink_secondary" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xl">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/summary_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:textAppearance="@style/TextAppearance.PlayOn.Headline"
+                tools:text="Lari Pagi" />
+
+            <TextView
+                android:id="@+id/summary_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xxs"
+                android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                tools:text="Rabu, 9 Des 2026 · 06:12" />
+
+            <!-- Peta jejak -->
+            <FrameLayout
+                android:id="@+id/summary_map_card"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/summary_map_height"
+                android:layout_marginTop="@dimen/space_lg"
+                android:background="@drawable/bg_map_card">
+
+                <org.maplibre.android.maps.MapView
+                    android:id="@+id/summary_map"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:maplibre_renderTextureMode="true" />
+
+                <TextView
+                    android:id="@+id/summary_route_tag"
+                    style="@style/Widget.PlayOn.Tag"
+                    android:layout_margin="@dimen/space_md"
+                    android:text="@string/summary_with_route"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <TextView
+                    android:id="@+id/summary_attribution"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:layout_margin="@dimen/space_sm"
+                    android:background="@drawable/bg_map_attribution"
+                    android:paddingStart="@dimen/space_xs"
+                    android:paddingTop="@dimen/space_xxs"
+                    android:paddingEnd="@dimen/space_xs"
+                    android:paddingBottom="@dimen/space_xxs"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                    android:textColor="@color/ink_secondary"
+                    android:textSize="@dimen/text_micro" />
+            </FrameLayout>
+
+            <!-- Angka utama -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/space_lg"
+                android:paddingBottom="@dimen/space_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/summary_stat_distance"
+                        layout="@layout/view_stat" />
+
+                    <View
+                        android:layout_width="@dimen/stroke_thin"
+                        android:layout_height="@dimen/stat_divider_height"
+                        android:background="@color/outline" />
+
+                    <include
+                        android:id="@+id/summary_stat_time"
+                        layout="@layout/view_stat" />
+
+                    <View
+                        android:layout_width="@dimen/stroke_thin"
+                        android:layout_height="@dimen/stat_divider_height"
+                        android:background="@color/outline" />
+
+                    <include
+                        android:id="@+id/summary_stat_pace"
+                        layout="@layout/view_stat" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/stroke_thin"
+                    android:layout_marginStart="@dimen/space_lg"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:layout_marginEnd="@dimen/space_lg"
+                    android:layout_marginBottom="@dimen/space_lg"
+                    android:background="@color/outline" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/summary_stat_steps"
+                        layout="@layout/view_stat" />
+
+                    <include
+                        android:id="@+id/summary_stat_elev"
+                        layout="@layout/view_stat" />
+
+                    <include
+                        android:id="@+id/summary_stat_target"
+                        layout="@layout/view_stat" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Pace per km -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/space_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/summary_splits"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/summary_splits_unit"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Mono"
+                        android:textColor="@color/ink_tertiary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/summary_splits"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/summary_splits_empty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:text="@string/summary_splits_empty"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Evaluasi sesi (Gemini, cadangan berbasis aturan) -->
+            <LinearLayout
+                android:id="@+id/summary_eval_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/space_lg">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/summary_eval_title"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Subtitle" />
+
+                <TextView
+                    android:id="@+id/summary_eval_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:text="@string/summary_eval_loading"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                    android:textColor="@color/ink_tertiary" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Hanya setelah lari selesai: kembali ke tab sebelumnya -->
+    <FrameLayout
+        android:id="@+id/summary_done_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/space_md"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_md"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/summary_done"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/summary_done" />
+    </FrameLayout>
+</LinearLayout>

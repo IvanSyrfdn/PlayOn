@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar Record (layar penuh, tanpa bottom bar). Peta di belakang, tombol peta di atas,
+    panel angka dan tombol di bawah. Sebelum lari: Setting, Start, Rute. Saat lari: Pause/Lanjut
+    dan Selesai.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <org.maplibre.android.maps.MapView
+        android:id="@+id/record_map"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Atas: tutup, status, tombol peta -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/space_lg">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/record_close"
+            style="@style/Widget.PlayOn.MapButton"
+            android:contentDescription="@string/action_close"
+            app:icon="@drawable/ic_close" />
+
+        <TextView
+            android:id="@+id/record_status"
+            style="@style/Widget.PlayOn.StatusChip"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="@dimen/space_sm"
+            app:drawableStartCompat="@drawable/ic_gps"
+            tools:text="@string/record_gps_searching" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:orientation="vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/record_layers"
+                style="@style/Widget.PlayOn.MapButton"
+                android:contentDescription="@string/map_type"
+                app:icon="@drawable/ic_layers" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/record_my_location"
+                style="@style/Widget.PlayOn.MapButton"
+                android:layout_marginTop="@dimen/space_sm"
+                android:contentDescription="@string/map_my_location"
+                app:icon="@drawable/ic_my_location"
+                app:iconTint="@color/brand" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Bawah: atribusi peta dan panel -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical">
+
+        <!-- Saran sebelum lari (setelah rute dipilih), bisa ditutup -->
+        <LinearLayout
+            android:id="@+id/record_tip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_padding"
+            android:layout_marginEnd="@dimen/screen_padding"
+            android:layout_marginBottom="@dimen/space_sm"
+            android:background="@drawable/bg_card"
+            android:clickable="true"
+            android:focusable="false"
+            android:gravity="top"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/space_lg"
+            android:paddingTop="@dimen/space_md"
+            android:paddingBottom="@dimen/space_md"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.PlayOn.Tag"
+                    android:text="@string/record_tip_tag" />
+
+                <TextView
+                    android:id="@+id/record_tip_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:ellipsize="end"
+                    android:maxLines="6"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                    android:textColor="@color/ink"
+                    tools:text="Target 6:00 per km mirip pace biasamu, jadi jaga ritme stabil dari awal sampai akhir. Pemanasan ringan 3–5 menit sebelum menekan Start." />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/record_tip_close"
+                style="@style/Widget.PlayOn.IconButton"
+                android:contentDescription="@string/record_tip_close"
+                android:tooltipText="@string/record_tip_close"
+                app:icon="@drawable/ic_close"
+                app:iconSize="@dimen/icon_sm"
+                app:iconTint="@color/ink_secondary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/record_attribution"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_sm"
+            android:layout_marginEnd="@dimen/space_sm"
+            android:layout_marginBottom="@dimen/space_sm"
+            android:background="@drawable/bg_map_attribution"
+            android:paddingStart="@dimen/space_xs"
+            android:paddingTop="@dimen/space_xxs"
+            android:paddingEnd="@dimen/space_xs"
+            android:paddingBottom="@dimen/space_xxs"
+            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+            android:textColor="@color/ink_secondary"
+            android:textSize="@dimen/text_micro" />
+
+        <LinearLayout
+            android:id="@+id/record_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_record_panel"
+            android:clickable="true"
+            android:focusable="false"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingTop="@dimen/space_lg"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="@dimen/space_xl">
+
+            <!-- Rute terpilih (hanya kalau ada rute) -->
+            <LinearLayout
+                android:id="@+id/record_route_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_md"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/Widget.PlayOn.Tag"
+                    android:text="@string/record_route_selected" />
+
+                <TextView
+                    android:id="@+id/record_route_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.PlayOn.Body"
+                    android:textColor="@color/ink"
+                    tools:text="5,20 km · target 30:00" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/record_route_another"
+                    style="@style/Widget.PlayOn.IconButton"
+                    android:contentDescription="@string/record_route_another"
+                    android:tooltipText="@string/record_route_another"
+                    app:icon="@drawable/ic_refresh"
+                    app:iconSize="@dimen/icon_sm"
+                    app:iconTint="@color/ink_secondary" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/record_route_remove"
+                    style="@style/Widget.PlayOn.IconButton"
+                    android:contentDescription="@string/record_route_remove"
+                    android:tooltipText="@string/record_route_remove"
+                    app:icon="@drawable/ic_close"
+                    app:iconSize="@dimen/icon_sm"
+                    app:iconTint="@color/ink_secondary" />
+            </LinearLayout>
+
+            <!-- Angka: waktu, pace rata-rata, jarak -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/record_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Number"
+                        tools:text="0:00" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/record_time"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Caption" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="@dimen/record_stat_divider"
+                    android:layout_height="@dimen/record_stat_divider_height"
+                    android:background="@color/outline" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/record_pace"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Number"
+                            tools:text="--:--" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:layout_marginStart="@dimen/space_xxs"
+                            android:layout_marginBottom="@dimen/space_xs"
+                            android:text="@string/record_unit_pace"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Caption" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/record_avg_pace"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Caption" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="@dimen/record_stat_divider"
+                    android:layout_height="@dimen/record_stat_divider_height"
+                    android:background="@color/outline" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/record_distance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Number"
+                            tools:text="0,00" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:layout_marginStart="@dimen/space_xxs"
+                            android:layout_marginBottom="@dimen/space_xs"
+                            android:text="@string/record_unit_km"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Caption" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/record_distance"
+                        android:textAppearance="@style/TextAppearance.PlayOn.Caption" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl">
+
+                <!-- Sebelum lari -->
+                <LinearLayout
+                    android:id="@+id/record_idle_controls"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/record_settings"
+                            style="@style/Widget.PlayOn.RoundButton"
+                            android:contentDescription="@string/settings_title"
+                            app:icon="@drawable/ic_tune" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:importantForAccessibility="no"
+                            android:text="@string/record_settings"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                            android:textColor="@color/ink_secondary" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/record_start"
+                        style="@style/Widget.PlayOn.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/record_round_button"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:layout_marginStart="@dimen/space_lg"
+                        android:layout_marginEnd="@dimen/space_lg"
+                        android:layout_weight="1"
+                        android:text="@string/record_start"
+                        app:icon="@drawable/ic_play"
+                        app:iconGravity="textStart" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/record_add_route"
+                            style="@style/Widget.PlayOn.RoundButton"
+                            android:contentDescription="@string/record_add_route"
+                            app:icon="@drawable/ic_route" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:importantForAccessibility="no"
+                            android:text="@string/record_add_route"
+                            android:textAppearance="@style/TextAppearance.PlayOn.Caption"
+                            android:textColor="@color/ink_secondary" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Saat lari -->
+                <LinearLayout
+                    android:id="@+id/record_run_controls"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/record_pause"
+                        style="@style/Widget.PlayOn.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/record_round_button"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:layout_marginEnd="@dimen/space_sm"
+                        android:layout_weight="1"
+                        android:text="@string/record_pause"
+                        app:icon="@drawable/ic_pause"
+                        app:iconGravity="textStart"
+                        app:iconTint="@color/ink" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/record_finish"
+                        style="@style/Widget.PlayOn.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/record_round_button"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:layout_marginStart="@dimen/space_sm"
+                        android:layout_weight="1"
+                        android:text="@string/record_finish"
+                        app:icon="@drawable/ic_stop"
+                        app:iconGravity="textStart" />
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,15 +1,33 @@
+# Build dan cache
 *.iml
 .gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
+.kotlin
+
+# Rahasia: berisi ORS_KEY dan GEMINI_KEY
 local.properties
+
+# Setting IDE dan tool pribadi tiap orang
+/.idea/
+.claude/
+.DS_Store
+
+# Hasil build dan kunci tanda tangan
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Salinan database hasil uji
+*.db
+*.db-wal
+*.db-shm
+
+# Dokumen lama yang sudah tidak dipakai
+/docs/norelevant/
+
+# Kumpulan screenshot aplikasi lain (Strava, AllTrails, dll.), 20 MB, bukan karya kita
+/docs/design/referensi/Ref1.svg
